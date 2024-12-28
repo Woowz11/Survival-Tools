@@ -1,8 +1,7 @@
 {
   "required": true,
-  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_17",
   "package": "woowz.lib.st.mixin",
-  "compatibilityLevel": "JAVA_8",
   "refmap": "st.refmap.json",
   "mixins": [
   ],
