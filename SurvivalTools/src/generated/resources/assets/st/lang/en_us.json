@@ -1,4 +1,9 @@
 {
-  "block.st.debug_block": "debug_block",
-  "item.st.debug_item": "debug_item"
+  "block.st.debug_admin_block": "Admin Block",
+  "block.st.debug_block": "Test Block",
+  "block.st.debug_notfound_block": "Not Found Block!",
+  "block.st.debug_unfinishedzone_block": "Unfinished Zone!",
+  "block.st.debug_wip_block": "WIP!",
+  "item.st.debug": "Test Item",
+  "item.st.debug_notfound": "Not Found Item!"
 }

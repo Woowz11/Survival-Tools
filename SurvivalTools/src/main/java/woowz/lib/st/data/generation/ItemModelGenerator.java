@@ -16,7 +16,7 @@ public class ItemModelGenerator extends ItemModelProvider {
     @Override
     protected void registerModels(){
         ItemResources.Resource.forEach(info -> {
-            this.singleTexture(info.ID(), RL.Default("item/generated"),"layer0",RL.Mod("item/debug/new"));
+            this.singleTexture(info.ID(), RL.Default("item/generated"),"layer0",RL.Mod(info.OInfo.Texture.MainTexture));
         });
 
         BlockResources.Resource.forEach(info -> {

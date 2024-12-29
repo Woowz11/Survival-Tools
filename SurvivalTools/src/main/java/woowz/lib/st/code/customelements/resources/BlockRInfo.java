@@ -1,9 +1,32 @@
 package woowz.lib.st.code.customelements.resources;
 
 import woowz.lib.st.code.customelements.base.ID;
+import woowz.lib.st.code.customelements.info.BlockInfo;
+import woowz.lib.st.code.customelements.info.ItemInfo;
+import woowz.lib.st.code.customelements.info.ObjectInfo;
 
 public class BlockRInfo extends ItemRInfo {
+    /* Информация об блоке */
+    public BlockInfo BInfo;
+
+    public BlockRInfo(ID IDD_, BlockInfo info, ItemInfo info2, ObjectInfo info3){
+        super(IDD_,info2,info3);
+        BInfo = info==null?new BlockInfo():info;
+    }
+
+    public BlockRInfo(ID IDD_, BlockInfo info, ObjectInfo info2){
+        this(IDD_,info,null,info2);
+    }
+
+    public BlockRInfo(ID IDD_, BlockInfo info, ItemInfo info2){
+        this(IDD_,info,info2,null);
+    }
+
+    public BlockRInfo(ID IDD_,BlockInfo info){
+        this(IDD_,info, (ItemInfo) null);
+    }
+
     public BlockRInfo(ID IDD_){
-        super(IDD_);
+        this(IDD_,null);
     }
 }

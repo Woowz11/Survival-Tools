@@ -8,6 +8,6 @@ public class RL {
         return new ResourceLocation(ResourceLocation.DEFAULT_NAMESPACE,path);
     }
     public static ResourceLocation Mod(String Path){
-        return ResourceLocation.fromNamespaceAndPath(Base.ModID,Path);
+        return new ResourceLocation(Base.ModID,Path);
     }
 }

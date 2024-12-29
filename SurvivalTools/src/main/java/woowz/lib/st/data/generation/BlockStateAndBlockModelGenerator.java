@@ -34,7 +34,7 @@ public class BlockStateAndBlockModelGenerator extends BlockStateProvider {
 
     /* Регистрация block models */
     private void RegisterModel(BlockRInfo info){
-        CustomModels.put(info.ID(),this.models().singleTexture(info.ID(), RL.Default("block/cube_all"),"all",RL.Mod("block/debug/new")));
+        CustomModels.put(info.ID(),this.models().singleTexture(info.ID(), RL.Default("block/cube_all"),"all",RL.Mod(info.OInfo.Texture.MainTexture)));
     }
 
     /* Регистрация blockstates */

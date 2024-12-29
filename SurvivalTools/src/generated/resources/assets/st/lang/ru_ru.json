@@ -1,4 +1,9 @@
 {
-  "block.st.debug_block": "debug_block",
-  "item.st.debug_item": "debug_item"
+  "block.st.debug_admin_block": "Админский блок",
+  "block.st.debug_block": "Тестовый блок",
+  "block.st.debug_notfound_block": "Не найденный блок!",
+  "block.st.debug_unfinishedzone_block": "Не завершённая зона!",
+  "block.st.debug_wip_block": "В разработке!",
+  "item.st.debug": "Тестовый предмет",
+  "item.st.debug_notfound": "Не найденный предмет!"
 }

@@ -4,6 +4,8 @@
   "package": "woowz.lib.st.mixin",
   "refmap": "st.refmap.json",
   "mixins": [
+    "MixinFallingBlock",
+    "MixinGameData"
   ],
   "client": [
   ],
