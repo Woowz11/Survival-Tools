@@ -1,10 +1,14 @@
 package woowz.lib.st;
 
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import woowz.lib.st.code.register.REGISTER;
 
-@Mod(SurvivalTools.MODID)
+@Mod(Base.ModID)
 public class SurvivalTools {
-    public static final String MODID = "st";
-
-    public SurvivalTools() {}
+    @SuppressWarnings("removal")
+    public SurvivalTools() {
+        REGISTER.START(FMLJavaModLoadingContext.get().getModEventBus());
+    }
 }
