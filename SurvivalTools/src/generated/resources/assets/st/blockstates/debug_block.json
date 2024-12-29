@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "st:block/debug_block"
+    }
+  }
+}

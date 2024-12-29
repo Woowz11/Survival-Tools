@@ -8,4 +8,8 @@ public class ObjectRInfo {
     public ObjectRInfo(ID IDD_){
         IDD = IDD_;
     }
+
+    public String ID(){
+        return IDD.ID;
+    }
 }

@@ -19,7 +19,7 @@ public class MODITEMS {
     public static void REGISTER(IEventBus bus){ITEMS.register(bus);}
 
     public static void RegisterItem(ItemRInfo info){
-        String ID = info.IDD.ID;
+        String ID = info.ID();
 
         RegisteredResources.ITEMS.put(ID,Register_Item(info));
     }
@@ -34,12 +34,12 @@ public class MODITEMS {
     /* Регистрация блочного предмета */
     public static RegistryObject<Item> Register_BlockItem(BlockRInfo info, RegistryObject<Block> b){
         RegistryObject<Item> result = Register_Item(info,()->new BlockItem(b.get(),new Item.Properties()));
-        RegisteredResources.ITEMS.put(info.IDD.ID,result);
+        RegisteredResources.ITEMS.put(info.ID(),result);
         return result;
     }
 
     /* Регистрация не обычного предмета */
     public static <T extends Item>RegistryObject<Item> Register_Item(ItemRInfo info, Supplier<T> sup){
-        return ITEMS.register(info.IDD.ID,sup);
+        return ITEMS.register(info.ID(),sup);
     }
 }

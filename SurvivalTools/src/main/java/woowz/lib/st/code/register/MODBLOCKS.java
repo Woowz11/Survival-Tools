@@ -18,7 +18,7 @@ public class MODBLOCKS {
 
     public static void RegisterBlock(BlockRInfo info){
         BlockBehaviour.Properties bb = BlockBehaviour.Properties.of();
-        String ID = info.IDD.ID;
+        String ID = info.ID();
 
         RegisteredResources.BLOCKS.put(ID,Register_Block(info,bb));
     }
@@ -32,7 +32,7 @@ public class MODBLOCKS {
 
     /* Регистрация не обычного блока */
     public static <T extends Block> RegistryObject<Block> Register_Block(BlockRInfo info, Supplier<T> sup){
-        String ID = info.IDD.ID;
+        String ID = info.ID();
         RegistryObject<Block> result = BLOCKS.register(ID,sup);
         MODITEMS.Register_BlockItem(info,result);
         return result;
