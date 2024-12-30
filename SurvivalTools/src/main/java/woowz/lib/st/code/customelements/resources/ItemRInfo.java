@@ -7,6 +7,8 @@ import woowz.lib.st.code.customelements.info.ObjectInfo;
 public class ItemRInfo extends ObjectRInfo {
     /* Информация об предмете */
     public ItemInfo IInfo;
+    /* Это блок? */
+    public boolean ThatBlock = false;
 
     public ItemRInfo(ID IDD_, ItemInfo info, ObjectInfo info2){
         super(IDD_,info2);

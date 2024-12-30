@@ -10,6 +10,7 @@ import net.minecraftforge.registries.RegistryObject;
 import woowz.lib.st.Base;
 import woowz.lib.st.code.customelements.resources.BlockRInfo;
 import woowz.lib.st.code.customelements.resources.ItemRInfo;
+import woowz.lib.st.resources.ItemResources;
 import woowz.lib.st.resources.RegisteredResources;
 
 import java.util.function.Supplier;
@@ -20,6 +21,7 @@ public class MODITEMS {
 
     public static void RegisterItem(ItemRInfo info){
         String ID = info.ID();
+        RegisteredResources.ITEMS_INFORMATIONS.put(ID,info);
 
         RegisteredResources.ITEMS.put(ID,Register_Item(info));
     }

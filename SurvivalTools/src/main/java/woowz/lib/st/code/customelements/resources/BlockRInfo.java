@@ -12,6 +12,7 @@ public class BlockRInfo extends ItemRInfo {
     public BlockRInfo(ID IDD_, BlockInfo info, ItemInfo info2, ObjectInfo info3){
         super(IDD_,info2,info3);
         BInfo = info==null?new BlockInfo():info;
+        this.ThatBlock = true;
     }
 
     public BlockRInfo(ID IDD_, BlockInfo info, ObjectInfo info2){

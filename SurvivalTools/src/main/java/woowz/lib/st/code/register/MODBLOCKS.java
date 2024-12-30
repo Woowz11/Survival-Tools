@@ -19,6 +19,7 @@ public class MODBLOCKS {
     public static void RegisterBlock(BlockRInfo info){
         BlockBehaviour.Properties bb = BlockBehaviour.Properties.of();
         String ID = info.ID();
+        RegisteredResources.ITEMS_INFORMATIONS.put(ID,info);
 
         RegisteredResources.BLOCKS.put(ID,Register_Block(info,bb));
     }
