@@ -12,5 +12,7 @@
 	"itemGroup.op"             : "Отладка и генераторы",
 	"itemGroup.hotbar"         : "Сохранённые объекты",
 	
-	"title.credits": "Лицензия будет скоро указана!"
+	"title.credits" : "Лицензия будет скоро указана!",
+	
+	"command.registerserver" : "Сервер подготовлен для SurvivalTools! Проект [{project}]; Стройка [{build}];"
 }
