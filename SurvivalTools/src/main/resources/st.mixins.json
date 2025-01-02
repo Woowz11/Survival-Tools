@@ -5,9 +5,13 @@
   "refmap": "st.refmap.json",
   "mixins": [
     "MixinCreativeModeTabs",
-    "MixinFallingBlock"
+    "MixinEntityType",
+    "MixinFallingBlock",
+    "MixinLivingEntity",
+    "MixinPlayer"
   ],
   "client": [
+    "MixinLivingEntityRenderer"
   ],
   "injectors": {
     "defaultRequire": 1

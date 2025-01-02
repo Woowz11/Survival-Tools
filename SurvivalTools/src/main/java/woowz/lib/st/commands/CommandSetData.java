@@ -133,11 +133,11 @@ public class CommandSetData {
                     }
                 }else {
                     Collection<ServerPlayer> plrs = (Collection<ServerPlayer>)target;
-                    if(type.equals("default")){
+                    if(action.equals("default")){
 
                     }else {
                         for (ServerPlayer plr : plrs) {
-                            if (type.equals("set")) {
+                            if (action.equals("set")) {
                                 ModSync.ClientToServer(new CtS_SetPlayerValue(plr.getUUID(), !type.equals("player"), valuename, value.toString()));
                             } else {
                                 PlayerData.Run(plr, data -> {

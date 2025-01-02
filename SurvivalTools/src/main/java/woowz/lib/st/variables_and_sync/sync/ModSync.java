@@ -7,6 +7,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.SimpleChannel;
 import woowz.lib.st.code.improved.RL;
 import woowz.lib.st.variables_and_sync.actions.CtS_SetPlayerValue;
+import woowz.lib.st.variables_and_sync.actions.StC_PlayerDataStorage;
 
 public class ModSync {
     private static SimpleChannel INSTANCE;
@@ -26,6 +27,11 @@ public class ModSync {
                 .add();
 
         /* SERVER -> CLIENT */
+        INSTANCE.messageBuilder(StC_PlayerDataStorage.class,NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(StC_PlayerDataStorage::encode)
+                .decoder(StC_PlayerDataStorage::new)
+                .consumerMainThread(StC_PlayerDataStorage::handle)
+                .add();
     }
 
     public static <MSG> void ClientToServer(MSG msg){

@@ -3,6 +3,7 @@ package woowz.lib.st.variables_and_sync.actions;
 import com.mojang.logging.LogUtils;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Pose;
 import net.minecraftforge.event.network.CustomPayloadEvent;
 import woowz.lib.st.code.customelements.custom.LimitedFloat;
 import woowz.lib.st.variables_and_sync.PlayerData;
@@ -51,6 +52,9 @@ public class CtS_SetPlayerValue extends CtS {
                             } catch (RuntimeException | IllegalAccessException e) {
                                 LogUtils.getLogger().error(e.getLocalizedMessage());
                             }
+                        }
+                        if(f.getName().equals("Height")){
+                            player.setPose(Pose.CROUCHING);
                         }
                     }
                 }
