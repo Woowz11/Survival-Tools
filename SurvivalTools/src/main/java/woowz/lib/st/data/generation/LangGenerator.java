@@ -20,8 +20,15 @@ public class LangGenerator extends LanguageProvider implements IConditionBuilder
     private void AddTItemExtra(ItemRInfo info, String id){
 
     }
-    private void AddTBlockExtra(BlockRInfo info, String id){
-
+    private void AddTBlockExtra(BlockRInfo info, String idstart){
+        if(info.BInfo.BlockShapes.Slab){
+            BlockRInfo info_slab = info.MakeToSlab();
+            this.add(idstart+info_slab.ID(),ThatRussian?info_slab.IDD.Rus:info_slab.IDD.Eng);
+        }
+        if(info.BInfo.BlockShapes.Stairs){
+            BlockRInfo info_stairs = info.MakeToStairs();
+            this.add(idstart+info_stairs.ID(),ThatRussian?info_stairs.IDD.Rus:info_stairs.IDD.Eng);
+        }
     }
 
     @Override
@@ -34,11 +41,11 @@ public class LangGenerator extends LanguageProvider implements IConditionBuilder
         });
 
         BlockResources.Resource.forEach(info -> {
-            String id = "block."+ BaseConstants.ModID+"."+info.IDD.ID;
+            String idstart = "block."+ BaseConstants.ModID+".";
 
-            this.add(id,ThatRussian?info.IDD.Rus:info.IDD.Eng);
-            AddTItemExtra(info,id);
-            AddTBlockExtra(info,id);
+            this.add(idstart+info.ID(),ThatRussian?info.IDD.Rus:info.IDD.Eng);
+            AddTItemExtra(info,idstart);
+            AddTBlockExtra(info,idstart);
         });
     }
 }

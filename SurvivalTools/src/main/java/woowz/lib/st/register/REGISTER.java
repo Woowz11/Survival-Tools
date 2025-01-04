@@ -1,4 +1,4 @@
-package woowz.lib.st.code.register;
+package woowz.lib.st.register;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import woowz.lib.st.resources.BlockResources;

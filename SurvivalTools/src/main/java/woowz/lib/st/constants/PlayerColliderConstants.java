@@ -7,11 +7,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class PlayerColliderConstants {
-    public static final float PLAYER_HEIGHT = 1.9F;
-    public static final float PLAYER_HEIGHT_CRAWL = 1.5F;
+    public static final float PLAYER_HEIGHT = 2F;
+    public static final float PLAYER_HEIGHT_CRAWL = 1.6F;
     public static final float PLAYER_WIDTH = 0.4F;
-    public static final float PLAYER_EYEHEIGHT = 1.675F;
-    public static final float PLAYER_EYEHEIGHT_CRAWL = 1.3F;
+    public static final float PLAYER_EYEHEIGHT = 1.75F;
+    public static final float PLAYER_EYEHEIGHT_CRAWL = 1.4F;
     public static final float PLAYER_EYEHEIGHT_LAY = 0.45F;
 
     public static final EntityDimensions STANDING_DIMENSIONS = EntityDimensions.scalable(PLAYER_WIDTH, PLAYER_HEIGHT);

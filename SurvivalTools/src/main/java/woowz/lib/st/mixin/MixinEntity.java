@@ -21,4 +21,10 @@ public class MixinEntity {
 
         info.setReturnValue(result);
     }
+
+    @Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/world/entity/Entity;canSpawnSprintParticle()Z")
+    private void canSpawnSprintParticle(CallbackInfoReturnable<Boolean> info) {
+        info.cancel();
+        info.setReturnValue(false);
+    }
 }

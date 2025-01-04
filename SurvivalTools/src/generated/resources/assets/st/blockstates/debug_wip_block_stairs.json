@@ -1,0 +1,65 @@
+{
+  "variants": {
+    "type=b": {
+      "model": "st:block/debug_wip_block_stairs_side",
+      "uvlock": true,
+      "y": 90
+    },
+    "type=db": {
+      "model": "st:block/debug_wip_block_stairs",
+      "uvlock": true
+    },
+    "type=df": {
+      "model": "st:block/debug_wip_block_stairs",
+      "uvlock": true,
+      "y": 180
+    },
+    "type=dl": {
+      "model": "st:block/debug_wip_block_stairs",
+      "uvlock": true,
+      "y": 90
+    },
+    "type=dr": {
+      "model": "st:block/debug_wip_block_stairs",
+      "uvlock": true,
+      "y": 270
+    },
+    "type=f": {
+      "model": "st:block/debug_wip_block_stairs_side",
+      "uvlock": true,
+      "y": 270
+    },
+    "type=l": {
+      "model": "st:block/debug_wip_block_stairs_side",
+      "uvlock": true,
+      "y": 180
+    },
+    "type=r": {
+      "model": "st:block/debug_wip_block_stairs_side",
+      "uvlock": true
+    },
+    "type=tb": {
+      "model": "st:block/debug_wip_block_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "type=tf": {
+      "model": "st:block/debug_wip_block_stairs",
+      "uvlock": true,
+      "x": 180
+    },
+    "type=tl": {
+      "model": "st:block/debug_wip_block_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "type=tr": {
+      "model": "st:block/debug_wip_block_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    }
+  }
+}

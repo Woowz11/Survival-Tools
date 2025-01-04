@@ -8,6 +8,8 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import woowz.lib.st.code.improved.SC;
 import woowz.lib.st.constants.BaseConstants;
+import woowz.lib.st.gui.DebugOverlay;
+import woowz.lib.st.variables_and_sync.PermanentPlayerData;
 
 import java.util.function.Consumer;
 
@@ -16,7 +18,7 @@ public class CommandSetDebugOverlay {
         dis.register(
                 Commands.literal(BaseConstants.ModID +"_setdebugoverlay")
                         .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .then(Commands.argument("id", IntegerArgumentType.integer(-1,2))
+                        .then(Commands.argument("id", IntegerArgumentType.integer(-1, DebugOverlay.MaxDebugOverlayID))
                                 .executes(context -> {
                                     int id = context.getArgument("id",Integer.class);
                                     return execute(context,id);
@@ -28,8 +30,12 @@ public class CommandSetDebugOverlay {
     private static int execute(CommandContext<CommandSourceStack> context, int id) throws CommandSyntaxException {
         CommandSourceStack s = context.getSource();
 
+        PermanentPlayerData.Run(s.getPlayer(),data->{
+            data.info.DebugOverlay.setValue(id);
+        });
+
         s.sendSuccess(() -> {
-            return SC.Default("popo gaga №2");
+            return SC.Translate("command.debugoverlay","{debugoverlaytype}",id+": "+SC.TranslateString("debugoverlay.type."+id));
         },true);
         return 1;
     }

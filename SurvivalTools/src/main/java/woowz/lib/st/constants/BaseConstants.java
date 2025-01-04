@@ -5,4 +5,7 @@ public class BaseConstants {
     public static final String ModID = "st";
     /* Лицензия */
     public static final String License = "Лицензия будет скоро указана!";
+
+    /* [ ОТЛАДКА ] */
+    public static final boolean DEBUG_CONSOLE_SHOWREGISTER = false;
 }

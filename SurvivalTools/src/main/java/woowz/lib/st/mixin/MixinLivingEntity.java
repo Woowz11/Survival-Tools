@@ -1,5 +1,6 @@
 package woowz.lib.st.mixin;
 
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -11,6 +12,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import woowz.lib.st.code.improved.ST;
 import woowz.lib.st.variables_and_sync.PlayerData;
@@ -49,6 +51,11 @@ public class MixinLivingEntity extends Entity{
         }
 
         info.setReturnValue(result.get());
+    }
+
+    @Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/world/entity/LivingEntity;makePoofParticles()V")
+    private void makePoofParticles(CallbackInfo info) {
+        info.cancel();
     }
 
     @Shadow

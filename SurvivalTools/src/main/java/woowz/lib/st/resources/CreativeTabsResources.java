@@ -2,6 +2,9 @@ package woowz.lib.st.resources;
 
 import com.mojang.logging.LogUtils;
 import org.slf4j.Logger;
+import woowz.lib.st.code.customelements.info.BlockInfo;
+import woowz.lib.st.code.customelements.resources.BlockRInfo;
+import woowz.lib.st.code.customelements.resources.ItemRInfo;
 import woowz.lib.st.code.enums.gui.Category;
 
 import java.util.ArrayList;
@@ -59,8 +62,18 @@ public class CreativeTabsResources {
     }
 
     private static void AddItem(Category c, String id){
-        if(RegisteredResources.ITEMS_INFORMATIONS.containsKey(id)){
+        if(RegisteredResources.INFORMATIONS.containsKey(id)){
+            ItemRInfo info = RegisteredResources.INFORMATIONS.get(id);
             AddItem_(c,id);
+            if(info.ThatBlock){
+                BlockInfo binfo = ((BlockRInfo)info).BInfo;
+                if(binfo.BlockShapes.Slab){
+                    AddItem_(c,id+"_slab");
+                }
+                if(binfo.BlockShapes.Stairs){
+                    AddItem_(c,id+"_stairs");
+                }
+            }
         }else{
             LOGGER.error("Невозможно добавить предмет ["+id+"] в категорию ["+c.toString()+"], потому-что предмет не найден в игре!");
         }

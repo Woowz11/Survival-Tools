@@ -1,9 +1,13 @@
 {
   "block.st.debug_admin_block": "Админский блок",
   "block.st.debug_block": "Тестовый блок",
+  "block.st.debug_block_slab": "Тестовый блок (Плита)",
+  "block.st.debug_block_stairs": "Тестовый блок (Ступеньки)",
   "block.st.debug_notfound_block": "Не найденный блок!",
   "block.st.debug_unfinishedzone_block": "Не завершённая зона!",
   "block.st.debug_wip_block": "В разработке!",
+  "block.st.debug_wip_block_slab": "В разработке! (Плита)",
+  "block.st.debug_wip_block_stairs": "В разработке! (Ступеньки)",
   "item.st.debug": "Тестовый предмет",
   "item.st.debug_notfound": "Не найденный предмет!"
 }

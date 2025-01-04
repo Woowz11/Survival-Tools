@@ -38,12 +38,17 @@ public class ST {
 
     /* Игрок в креативе */
     public static boolean InCreative(Player plr){
-        return plr.isCreative()||plr.isSpectator();
+        return plr.isCreative()||InSpectator(plr);
     }
 
     /* Игрок в выживании */
     public static boolean InSurvival(Player plr){
         return !InCreative(plr);
+    }
+
+    /* Игрок в спектаторе */
+    public static boolean InSpectator(Player plr){
+        return plr.isSpectator();
     }
 
     /* Сейчас на сервере режим стройки? */

@@ -1,9 +1,13 @@
 {
   "block.st.debug_admin_block": "Admin Block",
   "block.st.debug_block": "Test Block",
+  "block.st.debug_block_slab": "Test Block (Slab)",
+  "block.st.debug_block_stairs": "Test Block (Stairs)",
   "block.st.debug_notfound_block": "Not Found Block!",
   "block.st.debug_unfinishedzone_block": "Unfinished Zone!",
   "block.st.debug_wip_block": "WIP!",
+  "block.st.debug_wip_block_slab": "WIP! (Slab)",
+  "block.st.debug_wip_block_stairs": "WIP! (Stairs)",
   "item.st.debug": "Test Item",
   "item.st.debug_notfound": "Not Found Item!"
 }

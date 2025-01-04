@@ -15,7 +15,7 @@ public class RegisteredResources {
     /* Зарегистрированные предметы */
     public static Map<String, RegistryObject<Item>>  ITEMS  = new HashMap<>();
     /* Информации об предметах (и блочных предметах) */
-    public static Map<String, ItemRInfo> ITEMS_INFORMATIONS = new HashMap<>();
+    public static Map<String, ItemRInfo> INFORMATIONS = new HashMap<>();
 
     /* Получить предмет */
     public static Item GetItem(String id){

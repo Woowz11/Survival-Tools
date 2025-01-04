@@ -94,6 +94,9 @@ public class MixinLivingEntityRenderer<T extends LivingEntity, M extends EntityM
             float f7 = this.getBob(entity, p_115310_);
             this.setupRotations(entity, p_115311_, f7, f, p_115310_);
             float EntityScale = entity.getScale();
+            if(entity instanceof Player){
+                EntityScale*=(2/1.875f);
+            }
             p_115311_.scale(-EntityScale, -EntityScale, EntityScale);
             this.scale(entity, p_115311_, p_115310_);
             p_115311_.translate(0.0F, -1.501F, 0.0F);

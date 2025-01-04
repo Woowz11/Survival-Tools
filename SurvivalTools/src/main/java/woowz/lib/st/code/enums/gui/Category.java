@@ -1,6 +1,7 @@
 package woowz.lib.st.code.enums.gui;
 
 public enum Category {
+    Debug,
     NaturalBlocks,
     NaturalBlocksPlus,
     BuildBlocks,
@@ -9,6 +10,5 @@ public enum Category {
     Resources,
     FoodsDrinksMeds,
     ToolsWeapons,
-    Clothes,
-    Debug
+    Clothes
 }

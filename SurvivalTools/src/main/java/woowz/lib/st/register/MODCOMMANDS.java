@@ -1,4 +1,4 @@
-package woowz.lib.st.code.register;
+package woowz.lib.st.register;
 
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

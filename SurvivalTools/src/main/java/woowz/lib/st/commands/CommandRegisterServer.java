@@ -53,6 +53,7 @@ public class CommandRegisterServer {
         CommandSourceStack s = context.getSource();
 
         GlobalData.Run(s,data->{
+            data.info.ProjectType = p;
             data.info.BuildMode = build;
         });
 

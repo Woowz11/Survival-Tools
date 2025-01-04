@@ -5,7 +5,7 @@ import woowz.lib.st.code.customelements.info.ObjectInfo;
 
 public class ObjectRInfo {
     /* ID объекта */
-    public final ID IDD;
+    public ID IDD;
     /* Информация об объекте */
     public ObjectInfo OInfo;
 

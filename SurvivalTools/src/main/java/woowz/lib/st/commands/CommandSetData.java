@@ -1,10 +1,7 @@
 package woowz.lib.st.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.*;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -100,7 +97,19 @@ public class CommandSetData {
                         }
                     }
                 default:
-                    return css.executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),null));
+                    if(fieldtype.contains("woowz.lib.st.code.enums.")){
+                        return css.then(Commands.argument("value", StringArgumentType.word())
+                                        .suggests((context,build)->{
+                                            Enum<?>[] enu = (Enum<?>[])field.getType().getEnumConstants();
+                                            for(Enum<?> e : enu){
+                                                build.suggest(e.name());
+                                            }
+                                            return build.buildFuture();
+                                        })
+                                .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",String.class))));
+                    }else{
+                        return css.executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),null));
+                    }
             }
         }else{
             return css.executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),null));

@@ -30,4 +30,16 @@ public class BlockRInfo extends ItemRInfo {
     public BlockRInfo(ID IDD_){
         this(IDD_,null);
     }
+
+    public BlockRInfo Clone(String ToID, String ToRus, String ToEng){
+        return new BlockRInfo(this.IDD.AddToID(ToID,ToRus,ToEng),this.BInfo,this.IInfo,this.OInfo);
+    }
+
+    public BlockRInfo MakeToSlab(){
+        return this.Clone("_slab"," (Плита)"," (Slab)");
+    }
+
+    public BlockRInfo MakeToStairs(){
+        return this.Clone("_stairs"," (Ступеньки)"," (Stairs)");
+    }
 }

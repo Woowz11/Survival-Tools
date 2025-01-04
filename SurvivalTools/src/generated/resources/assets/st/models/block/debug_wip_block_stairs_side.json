@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/st_stairs_side",
+  "textures": {
+    "all": "st:block/debug/wip"
+  }
+}

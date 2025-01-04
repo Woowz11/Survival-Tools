@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/st_slab_side",
+  "textures": {
+    "all": "st:block/debug/wip"
+  }
+}

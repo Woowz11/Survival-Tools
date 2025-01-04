@@ -14,4 +14,8 @@ public class ID {
     public ID(String ID_){
         this(ID_,ID_,ID_);
     }
+
+    public ID AddToID(String ToID, String ToRus, String ToEng){
+        return new ID(ID+ToID,Rus+ToRus,Eng+ToEng);
+    }
 }
