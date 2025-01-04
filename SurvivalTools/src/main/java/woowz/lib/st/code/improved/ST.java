@@ -3,7 +3,11 @@ package woowz.lib.st.code.improved;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.LogicalSide;
+import woowz.lib.st.variables_and_sync.GlobalData;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class ST {
     /* Майнкрафт */
@@ -40,5 +44,29 @@ public class ST {
     /* Игрок в выживании */
     public static boolean InSurvival(Player plr){
         return !InCreative(plr);
+    }
+
+    /* Сейчас на сервере режим стройки? */
+    public static boolean InBuildMode(Player player){
+        AtomicBoolean result = new AtomicBoolean(false);
+        if(IsClient(player)){
+            result.set(GlobalData.clientinfo.BuildMode);
+        }else{
+            GlobalData.Run(player, globaldata -> {
+                result.set(globaldata.info.BuildMode);
+            });
+        }
+        return result.get();
+    }
+    public static boolean InBuildMode(TickEvent.PlayerTickEvent event){
+        return InBuildMode(event.player);
+    }
+
+    /* Сейчас на сервере режим публичного сервера? */
+    public static boolean InHostMode(Player player){
+        return !InBuildMode(player);
+    }
+    public static boolean InHostMode(TickEvent.PlayerTickEvent event){
+        return !InBuildMode(event);
     }
 }

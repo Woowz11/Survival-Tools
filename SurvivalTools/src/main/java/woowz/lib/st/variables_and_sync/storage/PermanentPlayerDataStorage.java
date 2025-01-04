@@ -3,11 +3,12 @@ package woowz.lib.st.variables_and_sync.storage;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import woowz.lib.st.code.customelements.custom.LimitedInt;
+import woowz.lib.st.gui.DebugOverlay;
 
 public class PermanentPlayerDataStorage extends DataStorage {
     public PermanentPlayerDataStorage(){super("permanentplayer");}
 
-    public LimitedInt DebugOverlay = new LimitedInt(-1,-1,1); /* Отладочный оверлей игрока */
+    public LimitedInt DebugOverlay = new LimitedInt(-1,-1, woowz.lib.st.gui.DebugOverlay.MaxDebugOverlayID); /* Отладочный оверлей игрока */
 
     /*========================================================================*/
 

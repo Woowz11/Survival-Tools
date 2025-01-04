@@ -17,7 +17,7 @@ public class PermanentPlayerData {
 
     /*========================================================================*/
 
-    /* Вызывать каждый раз когда нужно использовать PlayerData */
+    /* Вызывать каждый раз когда нужно использовать PermanentPlayerData */
     public static void Run(Player player, NonNullConsumer<PermanentPlayerData> func){
         player.getCapability(PermanentPlayerDataProvider.PERMANENT_PLAYER_DATA).ifPresent(func);
     }

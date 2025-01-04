@@ -13,16 +13,13 @@ import net.minecraft.client.Options;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.BossHealthOverlay;
-import net.minecraft.client.gui.components.ChatComponent;
-import net.minecraft.client.gui.components.PlayerTabOverlay;
-import net.minecraft.client.gui.components.SubtitleOverlay;
+import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.spectator.SpectatorGui;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
@@ -36,12 +33,19 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import woowz.lib.st.code.improved.RL;
+import woowz.lib.st.gui.DebugOverlay;
+import woowz.lib.st.variables_and_sync.PermanentPlayerData;
 
 import javax.annotation.Nullable;
 
 @OnlyIn(Dist.CLIENT)
 @Mixin(Gui.class)
-public class MixinGui {
+public abstract class MixinGui {
+    protected final ResourceLocation DEBUG_BACKGROUND = RL.Mod("textures/gui/debugoverlay.png");
+
+    @Shadow
+    protected abstract void renderTextureOverlay(GuiGraphics p_282304_, ResourceLocation p_281622_, float p_281504_);
     @Shadow @Final
     protected Minecraft minecraft;
     @Shadow
@@ -80,6 +84,8 @@ public class MixinGui {
     protected int titleFadeOutTime;
     @Shadow
     protected Component subtitle;
+    @Shadow
+    protected DebugScreenOverlay debugOverlay;
 
     @Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/client/gui/Gui;render(Lnet/minecraft/client/gui/GuiGraphics;F)V")
     private void render(GuiGraphics gui, float p_282611_, CallbackInfo info) {
@@ -145,10 +151,19 @@ public class MixinGui {
             this.minecraft.getProfiler().pop();
         }
 
-        /*this.renderEffects(gui);
+        /*this.renderEffects(gui);*/
+
         if (this.debugOverlay.showDebugScreen()) {
             this.debugOverlay.render(gui);
-        }*/
+        }else{
+            if (!this.minecraft.options.hideGui) {
+                int debugoverlayid = PermanentPlayerData.clientinfo.DebugOverlay.getValue();
+                if(debugoverlayid!=-1) {
+                    this.renderTextureOverlay(gui,DEBUG_BACKGROUND,1);
+                    DebugOverlay.render(gui,debugoverlayid,this.minecraft.player.isShiftKeyDown());
+                }
+            }
+        }
 
         if (!this.minecraft.options.hideGui) {
             int j2;

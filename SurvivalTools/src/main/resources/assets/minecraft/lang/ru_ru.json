@@ -14,5 +14,13 @@
 	
 	"command.registerserver"         : "Сервер подготовлен для SurvivalTools! Проект [{project}]; Стройка [{build}];",
 	"command.setdata.notfoundtarget" : "Не найдена цель! Скриптовая ошибка кода комманды! Сообщите разработчикам! {command}",
-	"command.setdata"                : "Успешно установлена переменная [{valuename}] на [{value}] у выбранных целей!"
+	"command.setdata"                : "Успешно установлена переменная [{valuename}] на [{value}] у выбранных целей!",
+	
+	"debugoverlay.id" : "ID",
+	"debugoverlay.type.0" : "Главные переменные игрока",
+	"debugoverlay.type.1" : "Переменные игрока",
+	"debugoverlay.type.2" : "Глобальные переменные",
+	
+	"debugoverlay.height" : "Рост игрока",
+	"debugoverlay.buildmode" : "Режим стройки"
 }

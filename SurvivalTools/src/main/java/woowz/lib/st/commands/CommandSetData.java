@@ -1,6 +1,7 @@
 package woowz.lib.st.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -19,7 +20,9 @@ import woowz.lib.st.code.customelements.custom.LimitedFloat;
 import woowz.lib.st.code.improved.SC;
 import woowz.lib.st.variables_and_sync.PermanentPlayerData;
 import woowz.lib.st.variables_and_sync.PlayerData;
+import woowz.lib.st.variables_and_sync.actions.CtS_SetGlobalValue;
 import woowz.lib.st.variables_and_sync.actions.CtS_SetPlayerValue;
+import woowz.lib.st.variables_and_sync.storage.GlobalDataStorage;
 import woowz.lib.st.variables_and_sync.storage.PermanentPlayerDataStorage;
 import woowz.lib.st.variables_and_sync.storage.PlayerDataStorage;
 import woowz.lib.st.variables_and_sync.sync.ModSync;
@@ -32,10 +35,16 @@ import java.util.function.Consumer;
 public class CommandSetData {
     private static PlayerDataStorage DefaultPDS = new PlayerDataStorage();
     private static PermanentPlayerDataStorage DefaultPPDS = new PermanentPlayerDataStorage();
+    private static GlobalDataStorage DefualtGDS = new GlobalDataStorage();
+
+    public static final String ID_PLAYER = "player";
+    public static final String ID_PERMANENTPLAYER = "permanentplayer";
+    public static final String ID_GLOBAL = "global";
+    public static final String ID_ENTITY = "entity";
 
     private static Collection<?> GetTarget(CommandContext<CommandSourceStack> context,String type){
         try {
-            return (type.equals("global")?null:(type.equals("entity")?EntityArgument.getEntities(context,"target"):EntityArgument.getPlayers(context,"target")));
+            return (type.equals(ID_GLOBAL)?null:(type.equals(ID_ENTITY)?EntityArgument.getEntities(context,"target"):EntityArgument.getPlayers(context,"target")));
         } catch (CommandSyntaxException e) {
             LogUtils.getLogger().error(e.getLocalizedMessage());
             return null;
@@ -45,14 +54,17 @@ public class CommandSetData {
     private static LiteralArgumentBuilder<CommandSourceStack> StepFour(LiteralArgumentBuilder<CommandSourceStack> css, String type, String action, Field field) {
         if(action.equals("set")){
             String fieldtype = field.getType().getName();
-            LogUtils.getLogger().info("Команда SetData регистрация: "+type+" -> "+field.getName()+" -> "+fieldtype);
+            LogUtils.getLogger().info("Команда SetData регистрация: "+type+" -> ("+fieldtype+") "+field.getName());
             Object DefaultValue = null;
             try{
-                DefaultValue = field.get(type.equals("permanentplayer")?DefaultPPDS:DefaultPDS);
+                DefaultValue = field.get(type.equals(ID_PERMANENTPLAYER)?DefaultPPDS:type.equals(ID_GLOBAL)?DefualtGDS:DefaultPDS);
             } catch (IllegalAccessException e) {
                 LogUtils.getLogger().error(e.getLocalizedMessage());
             }
             switch (fieldtype){
+                case "boolean":
+                    return css.then(Commands.argument("value", BoolArgumentType.bool())
+                            .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Boolean.class))));
                 case "woowz.lib.st.code.customelements.custom.LimitedFloat":
                     LimitedFloat val = (LimitedFloat)DefaultValue;
                     if(val.hasmin&&val.hasmax){
@@ -98,17 +110,17 @@ public class CommandSetData {
     private static LiteralArgumentBuilder<CommandSourceStack> StepThree(LiteralArgumentBuilder<CommandSourceStack> css, String type, String action){
         Field[] fields = null;
         switch (type){
-            case "player":
+            case ID_PLAYER:
                 fields = PlayerDataStorage.class.getDeclaredFields();
                 break;
-            case "permanentplayer":
+            case ID_PERMANENTPLAYER:
                 fields = PermanentPlayerDataStorage.class.getDeclaredFields();
                 break;
-            case "entity":
+            case ID_ENTITY:
                 fields = PlayerDataStorage.class.getDeclaredFields();
                 break;
             default:
-                fields = PlayerDataStorage.class.getDeclaredFields();
+                fields = GlobalDataStorage.class.getDeclaredFields();
                 break;
         }
         for(Field f : fields){
@@ -129,10 +141,10 @@ public class CommandSetData {
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> StepOne(LiteralArgumentBuilder<CommandSourceStack> css){
-        return css.then(StepTwo(Commands.literal("global"),"global"))
-                .then(Commands.literal("player").then(StepTwo(Commands.argument("target", EntityArgument.players()),"player")))
-                .then(Commands.literal("permanentplayer").then(StepTwo(Commands.argument("target", EntityArgument.players()),"permanentplayer")))
-                .then(Commands.literal("entities").then(StepTwo(Commands.argument("target", EntityArgument.entities()),"entities")));
+        return css.then(StepTwo(Commands.literal(ID_GLOBAL),ID_GLOBAL))
+                .then(Commands.literal(ID_PLAYER).then(StepTwo(Commands.argument("target", EntityArgument.players()),ID_PLAYER)))
+                .then(Commands.literal(ID_PERMANENTPLAYER).then(StepTwo(Commands.argument("target", EntityArgument.players()),ID_PERMANENTPLAYER)))
+                .then(Commands.literal(ID_ENTITY).then(StepTwo(Commands.argument("target", EntityArgument.entities()),ID_ENTITY)));
     }
 
     public static Consumer<CommandDispatcher<CommandSourceStack>> register = dis -> {
@@ -142,14 +154,22 @@ public class CommandSetData {
 
     private static int execute(CommandContext<CommandSourceStack> context, Collection<?> target, String type, String action, String valuename, Object value) throws CommandSyntaxException {
         CommandSourceStack s = context.getSource();
-        if(type.equals("global")){
+        if(type.equals(ID_GLOBAL)){
+            if(action.equals("default")){
 
+            }else{
+                if(action.equals("set")){
+                    ModSync.ClientToServer(new CtS_SetGlobalValue(valuename,value.toString()));
+                }else{
+
+                }
+            }
         }else {
             if (target == null) {
                 s.sendFailure(SC.Translate("command.setdata.notfoundtarget","{command}","st_setdata "+type+" ? "+action+" "+valuename));
                 return 1;
             } else {
-                if(type.equals("entity")){
+                if(type.equals(ID_ENTITY)){
                     Collection<Entity> ents = (Collection<Entity>)target;
                     for(Entity ent : ents){
 
@@ -161,14 +181,9 @@ public class CommandSetData {
                     }else {
                         for (ServerPlayer plr : plrs) {
                             if (action.equals("set")) {
-                                ModSync.ClientToServer(new CtS_SetPlayerValue(plr.getUUID(), !type.equals("player"), valuename, value.toString()));
+                                ModSync.ClientToServer(new CtS_SetPlayerValue(plr.getUUID(), type.equals(ID_PERMANENTPLAYER), valuename, value.toString()));
                             } else {
-                                PlayerData.Run(plr, data -> {
-                                    s.sendSystemMessage(SC.Default(plr.getDisplayName().getString()+" -> "+data.info.Height.toString()));
-                                });
-                                PermanentPlayerData.Run(plr, data -> {
-                                    s.sendSystemMessage(SC.Default(plr.getDisplayName().getString()+" (debugoverlay) -> "+data.info.DebugOverlay.toString()));
-                                });
+
                             }
                         }
                     }

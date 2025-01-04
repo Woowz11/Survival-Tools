@@ -12,6 +12,7 @@ import net.minecraft.commands.Commands;
 import woowz.lib.st.constants.BaseConstants;
 import woowz.lib.st.code.enums.main.Project;
 import woowz.lib.st.code.improved.SC;
+import woowz.lib.st.variables_and_sync.GlobalData;
 
 import java.util.function.Consumer;
 
@@ -50,6 +51,10 @@ public class CommandRegisterServer {
 
     private static int execute(CommandContext<CommandSourceStack> context, Project p, boolean build) throws CommandSyntaxException {
         CommandSourceStack s = context.getSource();
+
+        GlobalData.Run(s,data->{
+            data.info.BuildMode = build;
+        });
 
         String OnlyPlayers = "@a";
         String WithoutPlayers = "@e[type=!minecraft:player]";
