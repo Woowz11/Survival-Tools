@@ -1,6 +1,7 @@
 .gradle
 .idea
 build
+run/.mixin.out
 run/config
 run/crash-reports
 run/defaultconfigs

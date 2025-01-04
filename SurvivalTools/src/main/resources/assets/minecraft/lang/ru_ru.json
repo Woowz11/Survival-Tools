@@ -12,7 +12,7 @@
 	"itemGroup.op"             : "Отладка и генераторы",
 	"itemGroup.hotbar"         : "Сохранённые объекты",
 	
-	"title.credits" : "Лицензия будет скоро указана!",
-	
-	"command.registerserver" : "Сервер подготовлен для SurvivalTools! Проект [{project}]; Стройка [{build}];"
+	"command.registerserver"         : "Сервер подготовлен для SurvivalTools! Проект [{project}]; Стройка [{build}];",
+	"command.setdata.notfoundtarget" : "Не найдена цель! Скриптовая ошибка кода комманды! Сообщите разработчикам! {command}",
+	"command.setdata"                : "Успешно установлена переменная [{valuename}] на [{value}] у выбранных целей!"
 }

@@ -2,6 +2,8 @@ package woowz.lib.st.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -11,11 +13,14 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.server.level.ServerPlayer;
-import woowz.lib.st.Base;
+import woowz.lib.st.code.customelements.custom.LimitedInt;
+import woowz.lib.st.constants.BaseConstants;
 import woowz.lib.st.code.customelements.custom.LimitedFloat;
 import woowz.lib.st.code.improved.SC;
+import woowz.lib.st.variables_and_sync.PermanentPlayerData;
 import woowz.lib.st.variables_and_sync.PlayerData;
 import woowz.lib.st.variables_and_sync.actions.CtS_SetPlayerValue;
+import woowz.lib.st.variables_and_sync.storage.PermanentPlayerDataStorage;
 import woowz.lib.st.variables_and_sync.storage.PlayerDataStorage;
 import woowz.lib.st.variables_and_sync.sync.ModSync;
 
@@ -26,6 +31,7 @@ import java.util.function.Consumer;
 
 public class CommandSetData {
     private static PlayerDataStorage DefaultPDS = new PlayerDataStorage();
+    private static PermanentPlayerDataStorage DefaultPPDS = new PermanentPlayerDataStorage();
 
     private static Collection<?> GetTarget(CommandContext<CommandSourceStack> context,String type){
         try {
@@ -42,7 +48,7 @@ public class CommandSetData {
             LogUtils.getLogger().info("Команда SetData регистрация: "+type+" -> "+field.getName()+" -> "+fieldtype);
             Object DefaultValue = null;
             try{
-                DefaultValue = field.get(DefaultPDS);
+                DefaultValue = field.get(type.equals("permanentplayer")?DefaultPPDS:DefaultPDS);
             } catch (IllegalAccessException e) {
                 LogUtils.getLogger().error(e.getLocalizedMessage());
             }
@@ -50,18 +56,35 @@ public class CommandSetData {
                 case "woowz.lib.st.code.customelements.custom.LimitedFloat":
                     LimitedFloat val = (LimitedFloat)DefaultValue;
                     if(val.hasmin&&val.hasmax){
-                        return css.then(Commands.argument("value", DoubleArgumentType.doubleArg(val.min,val.max))
-                                .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Double.class))));
+                        return css.then(Commands.argument("value", FloatArgumentType.floatArg(val.min,val.max))
+                                .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Float.class))));
                     }else{
                         if(val.hasmin){
-                            return css.then(Commands.argument("value", DoubleArgumentType.doubleArg(val.min))
-                                    .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Double.class))));
+                            return css.then(Commands.argument("value", FloatArgumentType.floatArg(val.min))
+                                    .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Float.class))));
                         }else if(val.hasmax){
-                            return css.then(Commands.argument("value", DoubleArgumentType.doubleArg(-3.4028235E38F,val.max))
-                                    .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Double.class))));
+                            return css.then(Commands.argument("value", FloatArgumentType.floatArg(-3.4028235E38F,val.max))
+                                    .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Float.class))));
                         }else{
-                            return css.then(Commands.argument("value", DoubleArgumentType.doubleArg())
-                                    .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Double.class))));
+                            return css.then(Commands.argument("value", FloatArgumentType.floatArg())
+                                    .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Float.class))));
+                        }
+                    }
+                case "woowz.lib.st.code.customelements.custom.LimitedInt":
+                    LimitedInt val2 = (LimitedInt)DefaultValue;
+                    if(val2.hasmin&&val2.hasmax){
+                        return css.then(Commands.argument("value", IntegerArgumentType.integer(val2.min,val2.max))
+                                .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Integer.class))));
+                    }else{
+                        if(val2.hasmin){
+                            return css.then(Commands.argument("value", IntegerArgumentType.integer(val2.min))
+                                    .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Integer.class))));
+                        }else if(val2.hasmax){
+                            return css.then(Commands.argument("value", IntegerArgumentType.integer(Integer.MIN_VALUE,val2.max))
+                                    .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Integer.class))));
+                        }else{
+                            return css.then(Commands.argument("value", IntegerArgumentType.integer())
+                                    .executes(context -> execute(context,GetTarget(context,type),type,action,field.getName(),context.getArgument("value",Integer.class))));
                         }
                     }
                 default:
@@ -79,7 +102,7 @@ public class CommandSetData {
                 fields = PlayerDataStorage.class.getDeclaredFields();
                 break;
             case "permanentplayer":
-                fields = PlayerDataStorage.class.getDeclaredFields();
+                fields = PermanentPlayerDataStorage.class.getDeclaredFields();
                 break;
             case "entity":
                 fields = PlayerDataStorage.class.getDeclaredFields();
@@ -113,7 +136,7 @@ public class CommandSetData {
     }
 
     public static Consumer<CommandDispatcher<CommandSourceStack>> register = dis -> {
-        LiteralArgumentBuilder<CommandSourceStack> result = StepOne(Commands.literal(Base.ModID +"_setdata").requires(source -> source.hasPermission(Commands.LEVEL_ADMINS)));
+        LiteralArgumentBuilder<CommandSourceStack> result = StepOne(Commands.literal(BaseConstants.ModID +"_setdata").requires(source -> source.hasPermission(Commands.LEVEL_ADMINS)));
         dis.register(result);
     };
 
@@ -123,7 +146,7 @@ public class CommandSetData {
 
         }else {
             if (target == null) {
-                s.sendFailure(SC.Default("govno"));
+                s.sendFailure(SC.Translate("command.setdata.notfoundtarget","{command}","st_setdata "+type+" ? "+action+" "+valuename));
                 return 1;
             } else {
                 if(type.equals("entity")){
@@ -143,6 +166,9 @@ public class CommandSetData {
                                 PlayerData.Run(plr, data -> {
                                     s.sendSystemMessage(SC.Default(plr.getDisplayName().getString()+" -> "+data.info.Height.toString()));
                                 });
+                                PermanentPlayerData.Run(plr, data -> {
+                                    s.sendSystemMessage(SC.Default(plr.getDisplayName().getString()+" (debugoverlay) -> "+data.info.DebugOverlay.toString()));
+                                });
                             }
                         }
                     }
@@ -150,7 +176,7 @@ public class CommandSetData {
             }
         }
 
-        s.sendSuccess(()-> SC.Default("popo gaga"),true);
+        s.sendSuccess(()-> SC.Translate("command.setdata","{valuename}",valuename,"{value}",value.toString()),true);
         return 1;
     }
 }

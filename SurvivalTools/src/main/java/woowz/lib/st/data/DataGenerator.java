@@ -6,14 +6,14 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import woowz.lib.st.Base;
+import woowz.lib.st.constants.BaseConstants;
 import woowz.lib.st.data.generation.BlockStateAndBlockModelGenerator;
 import woowz.lib.st.data.generation.ItemModelGenerator;
 import woowz.lib.st.data.generation.LangGenerator;
 
 import java.util.concurrent.CompletableFuture;
 
-@Mod.EventBusSubscriber(modid = Base.ModID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = BaseConstants.ModID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DataGenerator {
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event){

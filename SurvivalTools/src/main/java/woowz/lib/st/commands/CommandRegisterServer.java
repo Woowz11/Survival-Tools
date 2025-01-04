@@ -9,7 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import woowz.lib.st.Base;
+import woowz.lib.st.constants.BaseConstants;
 import woowz.lib.st.code.enums.main.Project;
 import woowz.lib.st.code.improved.SC;
 
@@ -18,7 +18,7 @@ import java.util.function.Consumer;
 public class CommandRegisterServer {
     public static Consumer<CommandDispatcher<CommandSourceStack>> register = dis -> {
         dis.register(
-                Commands.literal(Base.ModID +"_registerserver")
+                Commands.literal(BaseConstants.ModID +"_registerserver")
                         .requires(source -> source.hasPermission(Commands.LEVEL_OWNERS))
                         .then(Commands.argument("project", StringArgumentType.word())
                                 .suggests((context, builder) -> {

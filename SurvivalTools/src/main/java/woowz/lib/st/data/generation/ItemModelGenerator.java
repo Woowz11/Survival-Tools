@@ -3,14 +3,14 @@ package woowz.lib.st.data.generation;
 import net.minecraft.data.PackOutput;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
-import woowz.lib.st.Base;
+import woowz.lib.st.constants.BaseConstants;
 import woowz.lib.st.code.improved.RL;
 import woowz.lib.st.resources.BlockResources;
 import woowz.lib.st.resources.ItemResources;
 
 public class ItemModelGenerator extends ItemModelProvider {
     public ItemModelGenerator(PackOutput output, ExistingFileHelper efh){
-        super(output, Base.ModID,efh);
+        super(output, BaseConstants.ModID,efh);
     }
 
     @Override

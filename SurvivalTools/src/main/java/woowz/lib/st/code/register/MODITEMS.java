@@ -7,16 +7,15 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import woowz.lib.st.Base;
+import woowz.lib.st.constants.BaseConstants;
 import woowz.lib.st.code.customelements.resources.BlockRInfo;
 import woowz.lib.st.code.customelements.resources.ItemRInfo;
-import woowz.lib.st.resources.ItemResources;
 import woowz.lib.st.resources.RegisteredResources;
 
 import java.util.function.Supplier;
 
 public class MODITEMS {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Base.ModID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, BaseConstants.ModID);
     public static void REGISTER(IEventBus bus){ITEMS.register(bus);}
 
     public static void RegisterItem(ItemRInfo info){

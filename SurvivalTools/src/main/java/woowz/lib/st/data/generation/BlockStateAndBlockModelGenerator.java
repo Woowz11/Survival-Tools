@@ -1,13 +1,12 @@
 package woowz.lib.st.data.generation;
 
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
 import net.minecraftforge.client.model.generators.ModelBuilder;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
-import woowz.lib.st.Base;
+import woowz.lib.st.constants.BaseConstants;
 import woowz.lib.st.code.customelements.resources.BlockRInfo;
 import woowz.lib.st.code.improved.RL;
 import woowz.lib.st.resources.BlockResources;
@@ -18,7 +17,7 @@ import java.util.Map;
 
 public class BlockStateAndBlockModelGenerator extends BlockStateProvider {
     public BlockStateAndBlockModelGenerator(PackOutput output, ExistingFileHelper efh){
-        super(output, Base.ModID, efh);
+        super(output, BaseConstants.ModID, efh);
     }
 
     private ModelFile GetModel(String ID){

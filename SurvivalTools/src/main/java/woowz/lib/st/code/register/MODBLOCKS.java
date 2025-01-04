@@ -6,14 +6,14 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import woowz.lib.st.Base;
+import woowz.lib.st.constants.BaseConstants;
 import woowz.lib.st.code.customelements.resources.BlockRInfo;
 import woowz.lib.st.resources.RegisteredResources;
 
 import java.util.function.Supplier;
 
 public class MODBLOCKS {
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Base.ModID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, BaseConstants.ModID);
     public static void REGISTER(IEventBus bus){BLOCKS.register(bus);}
 
     public static void RegisterBlock(BlockRInfo info){

@@ -4,14 +4,22 @@
   "package": "woowz.lib.st.mixin",
   "refmap": "st.refmap.json",
   "mixins": [
+    "MixinBlock",
     "MixinCreativeModeTabs",
+    "MixinEntity",
     "MixinEntityType",
     "MixinFallingBlock",
     "MixinLivingEntity",
     "MixinPlayer"
   ],
   "client": [
-    "MixinLivingEntityRenderer"
+    "MixinForgeGui",
+    "MixinGui",
+    "MixinLivingEntityRenderer",
+    "MixinLogoRenderer",
+    "MixinPlayerModel",
+    "MixinPlayerRenderer",
+    "MixinTitleScreen"
   ],
   "injectors": {
     "defaultRequire": 1

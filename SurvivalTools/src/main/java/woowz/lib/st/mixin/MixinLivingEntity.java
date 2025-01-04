@@ -34,14 +34,16 @@ public class MixinLivingEntity extends Entity{
         /* Высота игрока */
         if(LE instanceof Player){
             Player plr = (Player)LE;
-            if(ST.IsServer(plr)){
-                PlayerData.Run((Player)LE,data->{
-                    result.set(data.info.Height.getValue());
-                });
-            }else{
-                String nickname = plr.getDisplayName().getString();
-                if(PlayerData.clientinfos.get(nickname)!=null){
-                    result.set(PlayerData.clientinfos.get(nickname).Height.getValue());
+            if(plr.getGameProfile()!=null) {
+                if (ST.IsServer(plr)) {
+                    PlayerData.Run((Player) LE, data -> {
+                        result.set(data.info.Height.getValue());
+                    });
+                } else {
+                    String nickname = plr.getDisplayName().getString();
+                    if (PlayerData.clientinfos.get(nickname) != null) {
+                        result.set(PlayerData.clientinfos.get(nickname).Height.getValue());
+                    }
                 }
             }
         }
