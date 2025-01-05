@@ -2,6 +2,7 @@ package woowz.lib.st.code.events;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
+import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -23,28 +24,43 @@ import java.util.Map;
 
 @Mod.EventBusSubscriber(modid = BaseConstants.ModID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ModEvents {
-    /* Вызов каждый кадр у игрока */
+    /* Вызывается каждый тик на сервере */
+    @SubscribeEvent
+    public static void serverTick(TickEvent.ServerTickEvent event) {
+        PlayerList players = event.getServer().getPlayerList();
+        Map<String,PlayerDataStorage> pds = new HashMap<>();
+        for(Player player : players.getPlayers()){
+            PlayerData.Run(player,data -> {
+                pds.put(player.getDisplayName().getString(),data.info);
+            });
+        }
+        PlayerData.serverinfos = pds;
+    }
+
+    /* Вызывается каждый тик у игрока */
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event){
         if(ST.IsServer(event.side)){
+            Player player = event.player;
+
             /* Жизнь игрока */
             boolean Buildmode = ST.InBuildMode(event);
-            if(!Buildmode && ST.InSurvival(event.player)){
-                PlayerLife.LifeSurvival(event.player);
+            if(!Buildmode && ST.InSurvival(player)){
+                PlayerLife.LifeSurvival(player);
             }
-            PlayerLife.Life(event.player,Buildmode);
+            PlayerLife.Life(player,Buildmode);
 
             /* Обновление переменных у игроков */
-            if(event.player instanceof ServerPlayer){
-                GlobalData.Run(event.player, gd_data -> {
-                    PermanentPlayerData.Run(event.player, ppd_data -> {
-                        PlayerData.Run(event.player, pd_data -> {
+            if(player instanceof ServerPlayer){
+                GlobalData.Run(player, gd_data -> {
+                    PermanentPlayerData.Run(player, ppd_data -> {
+                        PlayerData.Run(player, pd_data -> {
                             Map<String, PlayerDataStorage> pds = new HashMap<>();
                             Map<String, PermanentPlayerDataStorage> ppds = new HashMap<>();
-                            String nickname = event.player.getDisplayName().getString();
+                            String nickname = player.getDisplayName().getString();
                             pds.put(nickname,pd_data.info);
                             ppds.put(nickname,ppd_data.info);
-                            PlayerList plrs = ((ServerPlayer) event.player).server.getPlayerList();
+                            PlayerList plrs = ((ServerPlayer) player).server.getPlayerList();
                             for(ServerPlayer plr : plrs.getPlayers()){
                                 String nickname_ = plr.getDisplayName().getString();
                                 if(nickname_!=nickname){
@@ -56,8 +72,8 @@ public class ModEvents {
                                     });
                                 }
                             }
-                            ModSync.ServerToClient((ServerPlayer) event.player, new StC_PlayerDataStorage(pds,ppds));
-                            ModSync.ServerToClient((ServerPlayer) event.player, new StC_GlobalDataStorage(gd_data.info));
+                            ModSync.ServerToClient((ServerPlayer) player, new StC_PlayerDataStorage(pds,ppds));
+                            ModSync.ServerToClient((ServerPlayer) player, new StC_GlobalDataStorage(gd_data.info));
                         });
                     });
                 });

@@ -17,8 +17,10 @@
     "MixinGui",
     "MixinLanguageSelectScreen",
     "MixinLivingEntityRenderer",
+    "MixinLocalPlayer",
     "MixinLogoRenderer",
     "MixinMinecraft",
+    "MixinOptions",
     "MixinPlayerModel",
     "MixinPlayerRenderer",
     "MixinTitleScreen"

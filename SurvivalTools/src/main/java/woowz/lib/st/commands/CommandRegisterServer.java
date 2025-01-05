@@ -10,7 +10,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import woowz.lib.st.constants.BaseConstants;
-import woowz.lib.st.code.enums.main.Project;
+import woowz.lib.st.enums.main.Project;
 import woowz.lib.st.code.improved.SC;
 import woowz.lib.st.variables_and_sync.GlobalData;
 

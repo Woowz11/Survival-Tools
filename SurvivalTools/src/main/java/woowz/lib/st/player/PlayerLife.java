@@ -2,11 +2,12 @@ package woowz.lib.st.player;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
+import woowz.lib.st.enums.player.STPose;
 import woowz.lib.st.code.improved.ST;
 import woowz.lib.st.variables_and_sync.PlayerData;
+import woowz.lib.st.variables_and_sync.storage.PlayerDataStorage;
 
 import java.util.List;
 
@@ -34,5 +35,37 @@ public class PlayerLife {
     /* Вызывается каждый тик */
     public static void Life(Player player, boolean BuildMode){
 
+    }
+
+    /* Скорость игрока */
+    public static float SpeedMultiply(Player player){
+        if(ST.InCreative(player)){
+            return 1;
+        }else{
+            return 1;
+        }
+    }
+
+    /* Игрок может бегать? */
+    public static boolean CanRun(Player player){
+        if(ST.InCreative(player)){
+            return true;
+        }else{
+            return true;
+        }
+    }
+
+    /* Установить позу игроку */
+    public static Pose ResultPose(Player player){
+        PlayerDataStorage info = PlayerData.serverinfos.get(player.getDisplayName().getString());
+        if(info!=null) {
+            STPose stpose = info.Pose;
+            if (stpose == STPose.Crawl) {
+                return Pose.SWIMMING;
+            } else {
+                return null;
+            }
+        }
+        return null;
     }
 }

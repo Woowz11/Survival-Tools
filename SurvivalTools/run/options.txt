@@ -1,0 +1,67 @@
+version:3700
+# Настройки для SurvivalTools #
+
+# Интерфейс #
+Язык              : ru_ru
+Размер интерфейса : 0
+
+# Звук #
+Громкость [ Общая       ] : 1.0
+Громкость [ Музыка      ] : 0.0
+Громкость [ Доп. Музыка ] : 1.0
+Громкость [ Погода      ] : 1.0
+Громкость [ Блоки       ] : 1.0
+Громкость [ Монстры     ] : 1.0
+Громкость [ Сущности    ] : 1.0
+Громкость [ Игроки      ] : 1.0
+Громкость [ Окружение   ] : 1.0
+Громкость [ Голос       ] : 1.0
+
+# Рендер #
+Дистанция рендера    : 12
+Максимальный FPS     : 120
+Окружающее затенение : true
+Уровни детализации   : 4
+Использовать V-Sync  : false
+
+# Управление #
+Чувствительность мыши : 0.5
+Клавиша [ key.attack ] : key.mouse.left
+Клавиша [ key.use ] : key.mouse.right
+Клавиша [ key.forward ] : key.keyboard.w
+Клавиша [ key.left ] : key.keyboard.a
+Клавиша [ key.back ] : key.keyboard.s
+Клавиша [ key.right ] : key.keyboard.d
+Клавиша [ key.jump ] : key.keyboard.space
+Клавиша [ key.sneak ] : key.keyboard.left.shift
+Клавиша [ key.sprint ] : key.keyboard.left.control
+Клавиша [ key.drop ] : key.keyboard.q
+Клавиша [ key.inventory ] : key.keyboard.e
+Клавиша [ key.chat ] : key.keyboard.t
+Клавиша [ key.playerlist ] : key.keyboard.tab
+Клавиша [ key.pickItem ] : key.mouse.middle
+Клавиша [ key.command ] : key.keyboard.slash
+Клавиша [ key.socialInteractions ] : key.keyboard.p
+Клавиша [ key.screenshot ] : key.keyboard.f2
+Клавиша [ key.togglePerspective ] : key.keyboard.f5
+Клавиша [ key.smoothCamera ] : key.keyboard.unknown
+Клавиша [ key.fullscreen ] : key.keyboard.f11
+Клавиша [ key.spectatorOutlines ] : key.keyboard.unknown
+Клавиша [ key.swapOffhand ] : key.keyboard.f
+Клавиша [ key.saveToolbarActivator ] : key.keyboard.c
+Клавиша [ key.loadToolbarActivator ] : key.keyboard.x
+Клавиша [ key.advancements ] : key.keyboard.l
+Клавиша [ key.hotbar.1 ] : key.keyboard.1
+Клавиша [ key.hotbar.2 ] : key.keyboard.2
+Клавиша [ key.hotbar.3 ] : key.keyboard.3
+Клавиша [ key.hotbar.4 ] : key.keyboard.4
+Клавиша [ key.hotbar.5 ] : key.keyboard.5
+Клавиша [ key.hotbar.6 ] : key.keyboard.6
+Клавиша [ key.hotbar.7 ] : key.keyboard.7
+Клавиша [ key.hotbar.8 ] : key.keyboard.8
+Клавиша [ key.hotbar.9 ] : key.keyboard.9
+
+# Остальное #
+Поле зрения         : 0.0
+Полноэкранный режим : false
+Основная рука       : "right"

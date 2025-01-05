@@ -30,8 +30,5 @@
 	"debugoverlay.height"    : "Рост игрока",
 	"debugoverlay.buildmode" : "Режим стройки",
 	"debugoverlay.project"   : "Проект",
-	
-	# Окно выбора языка
-	"lang.en" : "Английский §7(English)§r",
-	"lang.ru" : "Русский §7(Russian)§r"
+	"debugoverlay.pose"      : "Поза"
 }

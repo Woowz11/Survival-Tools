@@ -1,6 +1,5 @@
 package woowz.lib.st.mixin;
 
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -20,10 +19,13 @@ import woowz.lib.st.variables_and_sync.PlayerData;
 import java.util.concurrent.atomic.AtomicReference;
 
 @Mixin(LivingEntity.class)
-public class MixinLivingEntity extends Entity{
+public class MixinLivingEntity extends Entity {
     public MixinLivingEntity(EntityType<?> p_19870_, Level p_19871_) {
         super(p_19870_, p_19871_);
     }
+
+    @Shadow
+    private float speed;
 
     @Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/world/entity/LivingEntity;getScale()F")
     private void getScale(CallbackInfoReturnable<Float> info){

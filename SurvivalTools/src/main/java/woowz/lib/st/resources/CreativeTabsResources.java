@@ -5,7 +5,7 @@ import org.slf4j.Logger;
 import woowz.lib.st.code.customelements.info.BlockInfo;
 import woowz.lib.st.code.customelements.resources.BlockRInfo;
 import woowz.lib.st.code.customelements.resources.ItemRInfo;
-import woowz.lib.st.code.enums.gui.Category;
+import woowz.lib.st.enums.gui.Category;
 
 import java.util.ArrayList;
 import java.util.List;

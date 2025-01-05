@@ -12,8 +12,12 @@ import java.util.Map;
 
 public class PlayerData {
     public PlayerDataStorage info = new PlayerDataStorage();
+    /* На клиенте, только для чтения, главный игрок */
     public static PlayerDataStorage clientinfo = new PlayerDataStorage();
+    /* На клиенте, только для чтения */
     public static Map<String,PlayerDataStorage> clientinfos = new HashMap<>();
+    /* На сервере, только для чтения */
+    public static Map<String,PlayerDataStorage> serverinfos = new HashMap<>();
 
     /*========================================================================*/
 

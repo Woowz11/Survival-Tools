@@ -1,4 +1,4 @@
-package woowz.lib.st.code.enums.main;
+package woowz.lib.st.enums.main;
 
 public enum Project {
     NotSelected,

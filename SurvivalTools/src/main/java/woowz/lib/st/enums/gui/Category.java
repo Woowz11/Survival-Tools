@@ -1,4 +1,4 @@
-package woowz.lib.st.code.enums.gui;
+package woowz.lib.st.enums.gui;
 
 public enum Category {
     Debug,

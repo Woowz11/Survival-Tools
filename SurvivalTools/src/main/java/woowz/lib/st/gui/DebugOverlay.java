@@ -95,6 +95,7 @@ public class DebugOverlay {
                 break;
             case 1:
                 DT(Dir.Left,"height",extramode?PDS.Height.getValue()+" ("+(PDS.Height.getValue()*2)+"m)":(PDS.Height.getValue()*200)+"cm");
+                DT(Dir.Left,"pose",PDS.Pose.name());
                 break;
             case 2:
                 DT(Dir.Left,"project",GDS.ProjectType);

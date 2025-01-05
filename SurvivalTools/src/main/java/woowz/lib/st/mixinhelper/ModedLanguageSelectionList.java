@@ -1,10 +1,8 @@
 package woowz.lib.st.mixinhelper;
 
-import com.mojang.logging.LogUtils;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.LanguageSelectScreen;
 import net.minecraft.client.resources.language.LanguageInfo;
@@ -63,7 +61,7 @@ public class ModedLanguageSelectionList extends ObjectSelectionList<ModedLanguag
         public Entry(String p_265319_, LanguageInfo p_265357_, LanguageSelectScreen lss_, ModedLanguageSelectionList mlsl_, boolean thatrussian) {
             this.code = p_265319_;
             this.ThatRussian = thatrussian;
-            this.language = SC.Translate("lang."+(thatrussian?"ru":"en"));
+            this.language = SC.Default(thatrussian?"Русский §7|§r Russian":"Английский §7|§r English");
             this.lss = lss_;
             this.mlsl = mlsl_;
         }

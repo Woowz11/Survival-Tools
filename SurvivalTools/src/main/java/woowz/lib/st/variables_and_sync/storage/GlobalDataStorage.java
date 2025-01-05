@@ -2,7 +2,8 @@ package woowz.lib.st.variables_and_sync.storage;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import woowz.lib.st.code.enums.main.Project;
+import woowz.lib.st.enums.main.Project;
+import woowz.lib.st.code.improved.NBT;
 
 public class GlobalDataStorage extends DataStorage {
     public GlobalDataStorage(){super("global");}
@@ -29,12 +30,12 @@ public class GlobalDataStorage extends DataStorage {
     /* Записать (NBT) */
     public static void saveNBTData(GlobalDataStorage target, CompoundTag tag){
         tag.putBoolean("buildmode",target.BuildMode);
-        tag.putString("projecttype",target.ProjectType.name());
+        NBT.putEnum(tag,"projecttype",target.ProjectType);
     }
 
     /* Прочесть (NBT) */
     public static void loadNBTData(GlobalDataStorage target, CompoundTag tag){
         target.BuildMode = tag.getBoolean("buildmode");
-        target.ProjectType = Project.valueOf(tag.getString("projecttype"));
+        target.ProjectType = NBT.getEnum(tag,"projecttype",Project.class);
     }
 }
