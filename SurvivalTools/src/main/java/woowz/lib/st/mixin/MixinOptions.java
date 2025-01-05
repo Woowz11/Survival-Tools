@@ -10,7 +10,6 @@ import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.VideoMode;
-import com.mojang.logging.LogUtils;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.SharedConstants;
@@ -21,6 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraftforge.client.settings.KeyModifier;
+import org.apache.commons.lang3.ArrayUtils;
 import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,6 +29,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import woowz.lib.st.register.MODKEYS;
 
 import javax.annotation.Nullable;
 import java.io.*;
@@ -40,19 +41,16 @@ import java.util.function.Function;
 
 @Mixin(Options.class)
 public abstract class MixinOptions {
-    @Shadow public abstract void load(boolean limited);
-
-    private static final Splitter OPTION_SPLITTER_MOD = Splitter.onPattern(" : ").limit(2);
     private static final String Commentary = "_COMMENTARY";
 
     @Shadow @Final
     static Logger LOGGER;
+    @Mutable @Shadow @Final
+    static Gson GSON;
     @Shadow
     protected Minecraft minecraft;
     @Shadow @Final
     private File optionsFile;
-    @Shadow @Final
-    static Gson GSON;
 
     @Mutable @Shadow @Final
     private OptionInstance<Double> sensitivity;
@@ -83,9 +81,69 @@ public abstract class MixinOptions {
     @Shadow
     public boolean hideBundleTutorial;
     @Shadow
+    public boolean onboardAccessibility;
+    @Shadow
     public String languageCode;
     @Shadow
     public KeyMapping[] keyMappings;
+
+    @Mutable @Shadow @Final
+    public KeyMapping keyUp;
+    @Mutable @Shadow @Final
+    public KeyMapping keyLeft;
+    @Mutable @Shadow @Final
+    public KeyMapping keyDown;
+    @Mutable @Shadow @Final
+    public KeyMapping keyRight;
+    @Mutable @Shadow @Final
+    public KeyMapping keyJump;
+    @Mutable @Shadow @Final
+    public KeyMapping keyShift;
+    @Mutable @Shadow @Final
+    public KeyMapping keySprint;
+    @Mutable @Shadow @Final
+    public KeyMapping keyInventory;
+    @Mutable @Shadow @Final
+    public KeyMapping keySwapOffhand;
+    @Mutable @Shadow @Final
+    public KeyMapping keyDrop;
+    @Mutable @Shadow @Final
+    public KeyMapping keyUse;
+    @Mutable @Shadow @Final
+    public KeyMapping keyAttack;
+    @Mutable @Shadow @Final
+    public KeyMapping keyPickItem;
+    @Mutable @Shadow @Final
+    public KeyMapping keyChat;
+    @Mutable @Shadow @Final
+    public KeyMapping keyPlayerList;
+    @Mutable @Shadow @Final
+    public KeyMapping keyCommand;
+    @Mutable @Shadow @Final
+    public KeyMapping keySocialInteractions;
+    @Mutable @Shadow @Final
+    public KeyMapping keyScreenshot;
+    @Mutable @Shadow @Final
+    public KeyMapping keyTogglePerspective;
+    @Mutable @Shadow @Final
+    public KeyMapping keySmoothCamera;
+    @Mutable @Shadow @Final
+    public KeyMapping keyFullscreen;
+    @Mutable @Shadow @Final
+    public KeyMapping keySpectatorOutlines;
+    @Mutable @Shadow @Final
+    public KeyMapping keyAdvancements;
+    @Mutable @Shadow @Final
+    public KeyMapping[] keyHotbarSlots;
+    @Mutable @Shadow @Final
+    public KeyMapping keySaveHotbarActivator;
+    @Mutable @Shadow @Final
+    public KeyMapping keyLoadHotbarActivator;
+
+    @Mutable @Shadow @Final
+    private OptionInstance<Boolean> toggleCrouch;
+    @Mutable @Shadow @Final
+    private OptionInstance<Boolean> toggleSprint;
 
     @Inject(at = @At(value = "RETURN"), cancellable = true, method = "<init>")
     private void constructor(Minecraft p_92138_, File p_92139_, CallbackInfo info) {
@@ -97,9 +155,70 @@ public abstract class MixinOptions {
 
         });
         this.tutorialStep = TutorialSteps.NONE;
-        this.joinedFirstServer = true;
+        this.joinedFirstServer = false;
         this.hideBundleTutorial = true;
-        this.load(false);
+        this.onboardAccessibility = false;
+
+        this.keyUp = new KeyMapping("key.forward", 87, "key.categories.movement");
+        this.keyLeft = new KeyMapping("key.left", 65, "key.categories.movement");
+        this.keyDown = new KeyMapping("key.back", 83, "key.categories.movement");
+        this.keyRight = new KeyMapping("key.right", 68, "key.categories.movement");
+        this.keyJump = new KeyMapping("key.jump", 32, "key.categories.movement");
+        OptionInstance var10006 = this.toggleCrouch;
+        Objects.requireNonNull(var10006);
+        this.keyShift = new ToggleKeyMapping("key.sneak", 340, "key.categories.movement", () -> {return (boolean) var10006.get();});
+        OptionInstance var10007 = this.toggleSprint;
+        Objects.requireNonNull(var10007);
+        this.keySprint = new ToggleKeyMapping("key.sprint", 341, "key.categories.movement", () -> {return (boolean) var10007.get();});
+        this.keyInventory = new KeyMapping("key.inventory", 69, "key.categories.inventory");
+        this.keySwapOffhand = new KeyMapping("key.swapOffhand", 70, "key.categories.inventory");
+        this.keyDrop = new KeyMapping("key.drop", 81, "key.categories.inventory");
+        this.keyUse = new KeyMapping("key.use", InputConstants.Type.MOUSE, 1, "key.categories.gameplay");
+        this.keyAttack = new KeyMapping("key.attack", InputConstants.Type.MOUSE, 0, "key.categories.gameplay");
+        this.keyPickItem = new KeyMapping("key.pickItem", InputConstants.Type.MOUSE, 2, "key.categories.gameplay");
+        this.keyChat = new KeyMapping("key.chat", 84, "key.categories.multiplayer");
+        this.keyPlayerList = new KeyMapping("key.playerlist", 258, "key.categories.multiplayer");
+        this.keyCommand = new KeyMapping("key.command", 47, "key.categories.multiplayer");
+        this.keySocialInteractions = new KeyMapping("key.socialInteractions", InputConstants.UNKNOWN.getValue(), "key.categories.multiplayer");
+        this.keyScreenshot = new KeyMapping("key.screenshot", 291, "key.categories.misc");
+        this.keyTogglePerspective = new KeyMapping("key.togglePerspective", InputConstants.UNKNOWN.getValue(), "key.categories.misc");
+        this.keySmoothCamera = new KeyMapping("key.smoothCamera", InputConstants.UNKNOWN.getValue(), "key.categories.misc");
+        this.keyFullscreen = new KeyMapping("key.fullscreen", 300, "key.categories.misc");
+        this.keySpectatorOutlines = new KeyMapping("key.spectatorOutlines", InputConstants.UNKNOWN.getValue(), "key.categories.misc");
+        this.keyAdvancements = new KeyMapping("key.advancements", InputConstants.UNKNOWN.getValue(), "key.categories.misc");
+        this.keyHotbarSlots = new KeyMapping[]{new KeyMapping("key.hotbar.1", 49, "key.categories.inventory"), new KeyMapping("key.hotbar.2", 50, "key.categories.inventory"), new KeyMapping("key.hotbar.3", 51, "key.categories.inventory"), new KeyMapping("key.hotbar.4", 52, "key.categories.inventory"), new KeyMapping("key.hotbar.5", 53, "key.categories.inventory"), new KeyMapping("key.hotbar.6", 54, "key.categories.inventory"), new KeyMapping("key.hotbar.7", 55, "key.categories.inventory"), new KeyMapping("key.hotbar.8", 56, "key.categories.inventory"), new KeyMapping("key.hotbar.9", 57, "key.categories.inventory")};
+        this.keySaveHotbarActivator = new KeyMapping("key.saveToolbarActivator", InputConstants.UNKNOWN.getValue(), "key.categories.creative");
+        this.keyLoadHotbarActivator = new KeyMapping("key.loadToolbarActivator", InputConstants.UNKNOWN.getValue(), "key.categories.creative");
+        this.keyMappings = (KeyMapping[]) ArrayUtils.addAll(new KeyMapping[]{
+                this.keyAttack,
+                this.keyUse,
+                this.keyUp,
+                this.keyLeft,
+                this.keyDown,
+                this.keyRight,
+                this.keyJump,
+                this.keyShift,
+                this.keySprint,
+                this.keyDrop,
+                this.keyInventory,
+                this.keyChat,
+                this.keyPlayerList,
+                this.keyPickItem,
+                this.keyCommand,
+                //this.keySocialInteractions,
+                this.keyScreenshot,
+                //this.keyTogglePerspective,
+                //this.keySmoothCamera,
+                this.keyFullscreen,
+                //this.keySpectatorOutlines,
+                this.keySwapOffhand,
+                //this.keySaveHotbarActivator,
+                //this.keyLoadHotbarActivator,
+                //this.keyAdvancements,
+                MODKEYS.KEY_CRAWL
+        }, this.keyHotbarSlots);
+
+        ((Options)(Object)this).load(false);
     }
 
     private void processOptions_(Options.FieldAccess ofa){
@@ -165,7 +284,7 @@ public abstract class MixinOptions {
     }
 
     @Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/client/Options;load()V")
-    private void load(CallbackInfo info) {
+    private void load_(CallbackInfo info) {
         info.cancel();
     }
 
@@ -196,14 +315,7 @@ public abstract class MixinOptions {
                         });
                         dataresult.result().ifPresent((p_232140_) -> {
                             this.writePrefix(p_232135_);
-                            try {
-                                Field f = Options.class.getDeclaredField("GSON");
-                                f.setAccessible(true);
-                                Gson gson = (Gson)f.get(null);
-                                printwriter.println(gson.toJson(p_232140_));
-                            } catch (IllegalAccessException | NoSuchFieldException e) {
-                                throw new RuntimeException(e);
-                            }
+                            printwriter.println(GSON.toJson(p_232140_));
                         });
                     }
 
@@ -278,8 +390,10 @@ public abstract class MixinOptions {
             try {
                 bufferedreader.lines().forEach((p_231896_) -> {
                     try {
-                        Iterator<String> iterator = OPTION_SPLITTER_MOD.split(p_231896_).iterator();
-                        compoundtag.putString((String)iterator.next(), (String)iterator.next());
+                        String[] iterator = p_231896_.split(" : ");
+                        if(iterator.length==2){
+                            compoundtag.putString(iterator[0], iterator[1]);
+                        }
                     } catch (Exception var3) {
                         LOGGER.warn("Skipping bad option: {}", p_231896_);
                     }

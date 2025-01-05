@@ -2,7 +2,7 @@ version:3700
 # Настройки для SurvivalTools #
 
 # Интерфейс #
-Язык              : ru_ru
+Язык              : en_us
 Размер интерфейса : 0
 
 # Звук #
@@ -41,16 +41,10 @@ version:3700
 Клавиша [ key.playerlist ] : key.keyboard.tab
 Клавиша [ key.pickItem ] : key.mouse.middle
 Клавиша [ key.command ] : key.keyboard.slash
-Клавиша [ key.socialInteractions ] : key.keyboard.p
 Клавиша [ key.screenshot ] : key.keyboard.f2
-Клавиша [ key.togglePerspective ] : key.keyboard.f5
-Клавиша [ key.smoothCamera ] : key.keyboard.unknown
 Клавиша [ key.fullscreen ] : key.keyboard.f11
-Клавиша [ key.spectatorOutlines ] : key.keyboard.unknown
 Клавиша [ key.swapOffhand ] : key.keyboard.f
-Клавиша [ key.saveToolbarActivator ] : key.keyboard.c
-Клавиша [ key.loadToolbarActivator ] : key.keyboard.x
-Клавиша [ key.advancements ] : key.keyboard.l
+Клавиша [ key.crawl ] : key.keyboard.c
 Клавиша [ key.hotbar.1 ] : key.keyboard.1
 Клавиша [ key.hotbar.2 ] : key.keyboard.2
 Клавиша [ key.hotbar.3 ] : key.keyboard.3

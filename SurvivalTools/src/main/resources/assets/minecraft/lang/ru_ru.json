@@ -1,4 +1,7 @@
 {
+	# Клавиши
+	"key.crawl": "Ползать",
+
 	# Креатив категории
 	"itemGroup.buildingBlocks" : "Природные блоки",
 	"itemGroup.coloredBlocks"  : "Природные блоки +",

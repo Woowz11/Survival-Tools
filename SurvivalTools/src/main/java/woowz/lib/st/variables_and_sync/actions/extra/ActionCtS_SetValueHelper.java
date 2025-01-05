@@ -24,7 +24,7 @@ public class ActionCtS_SetValueHelper {
                     LimitedInt li = (LimitedInt) f.get(data);
                     f.set(data, li.setValueNew(Integer.parseInt(Value)));
                 }
-                if(f.getType().getName().contains("woowz.lib.st.code.enums.")){
+                if(f.getType().getName().contains("woowz.lib.st.enums.")){
                     Enum<?>[] enums = (Enum<?>[])f.getType().getEnumConstants();
                     Enum<?> result = enums[0];
                     for(Enum<?> e : enums){

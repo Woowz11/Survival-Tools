@@ -95,7 +95,7 @@ public class CommandSetData {
                         }
                     }
                 default:
-                    if(fieldtype.contains("woowz.lib.st.code.enums.")){
+                    if(fieldtype.contains("woowz.lib.st.enums.")){
                         return css.then(Commands.argument("value", StringArgumentType.word())
                                         .suggests((context,build)->{
                                             Enum<?>[] enu = (Enum<?>[])field.getType().getEnumConstants();

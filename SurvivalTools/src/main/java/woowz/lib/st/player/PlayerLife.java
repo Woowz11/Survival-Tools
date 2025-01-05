@@ -15,7 +15,7 @@ public class PlayerLife {
     /* Респавн игрока */
     public static void RespawnPlayer(Player player, boolean BuildMode){
         PlayerData.Run(player,data->{
-            data.info.Height.setValue(1+(float)Math.random()/6);
+            data.info.Height.setValue(1-(float)Math.random()/6);
             player.setPose(Pose.CROUCHING);
         });
 
