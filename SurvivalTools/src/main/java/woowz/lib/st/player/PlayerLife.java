@@ -1,10 +1,14 @@
 package woowz.lib.st.player;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import woowz.lib.st.code.improved.ST;
 import woowz.lib.st.variables_and_sync.PlayerData;
+
+import java.util.List;
 
 public class PlayerLife {
     /* Респавн игрока */
@@ -15,8 +19,8 @@ public class PlayerLife {
         });
 
         if(ST.IsClient(player)){
-            PlayerList players = player.getServer().getPlayerList();
-            for(Player plr : players.getPlayers()){
+            List<AbstractClientPlayer> players = Minecraft.getInstance().level.players();
+            for(Player plr : players){
                 plr.setPose(Pose.CROUCHING);
             }
         }

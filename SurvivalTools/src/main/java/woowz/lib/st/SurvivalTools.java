@@ -7,6 +7,9 @@ import woowz.lib.st.constants.BaseConstants;
 
 @Mod(BaseConstants.ModID)
 public class SurvivalTools {
+    /*
+     * By Woowz11
+     */
     @SuppressWarnings("removal")
     public SurvivalTools() {
         REGISTER.START(FMLJavaModLoadingContext.get().getModEventBus());

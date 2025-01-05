@@ -15,8 +15,6 @@ import woowz.lib.st.code.customelements.custom.LimitedInt;
 import woowz.lib.st.constants.BaseConstants;
 import woowz.lib.st.code.customelements.custom.LimitedFloat;
 import woowz.lib.st.code.improved.SC;
-import woowz.lib.st.variables_and_sync.PermanentPlayerData;
-import woowz.lib.st.variables_and_sync.PlayerData;
 import woowz.lib.st.variables_and_sync.actions.CtS_SetGlobalValue;
 import woowz.lib.st.variables_and_sync.actions.CtS_SetPlayerValue;
 import woowz.lib.st.variables_and_sync.storage.GlobalDataStorage;
@@ -152,8 +150,8 @@ public class CommandSetData {
     private static LiteralArgumentBuilder<CommandSourceStack> StepOne(LiteralArgumentBuilder<CommandSourceStack> css){
         return css.then(StepTwo(Commands.literal(ID_GLOBAL),ID_GLOBAL))
                 .then(Commands.literal(ID_PLAYER).then(StepTwo(Commands.argument("target", EntityArgument.players()),ID_PLAYER)))
-                .then(Commands.literal(ID_PERMANENTPLAYER).then(StepTwo(Commands.argument("target", EntityArgument.players()),ID_PERMANENTPLAYER)))
-                .then(Commands.literal(ID_ENTITY).then(StepTwo(Commands.argument("target", EntityArgument.entities()),ID_ENTITY)));
+                .then(Commands.literal(ID_PERMANENTPLAYER).then(StepTwo(Commands.argument("target", EntityArgument.players()),ID_PERMANENTPLAYER)));
+                //.then(Commands.literal(ID_ENTITY).then(StepTwo(Commands.argument("target", EntityArgument.entities()),ID_ENTITY)));
     }
 
     public static Consumer<CommandDispatcher<CommandSourceStack>> register = dis -> {
@@ -163,19 +161,23 @@ public class CommandSetData {
 
     private static int execute(CommandContext<CommandSourceStack> context, Collection<?> target, String type, String action, String valuename, Object value) throws CommandSyntaxException {
         CommandSourceStack s = context.getSource();
+        String betterusethatcommand = "";
         if(type.equals(ID_GLOBAL)){
             if(action.equals("default")){
 
             }else{
                 if(action.equals("set")){
                     ModSync.ClientToServer(new CtS_SetGlobalValue(valuename,value.toString()));
+                    if(valuename.equals("BuildMode")||valuename.equals("ProjectType")){
+                        betterusethatcommand = "st_registerserver";
+                    }
                 }else{
 
                 }
             }
         }else {
             if (target == null) {
-                s.sendFailure(SC.Translate("command.setdata.notfoundtarget","{command}","st_setdata "+type+" ? "+action+" "+valuename));
+                s.sendFailure(SC.MakeRed(SC.Translate("command.setdata.notfoundtarget","{command}","st_setdata "+type+" ? "+action+" "+valuename)));
                 return 1;
             } else {
                 if(type.equals(ID_ENTITY)){
@@ -191,6 +193,9 @@ public class CommandSetData {
                         for (ServerPlayer plr : plrs) {
                             if (action.equals("set")) {
                                 ModSync.ClientToServer(new CtS_SetPlayerValue(plr.getUUID(), type.equals(ID_PERMANENTPLAYER), valuename, value.toString()));
+                                if(valuename.equals("DebugOverlay")){
+                                    betterusethatcommand = "st_debugoverlay";
+                                }
                             } else {
 
                             }
@@ -200,7 +205,10 @@ public class CommandSetData {
             }
         }
 
-        s.sendSuccess(()-> SC.Translate("command.setdata","{valuename}",valuename,"{value}",value.toString()),true);
+        if(!betterusethatcommand.isBlank()){
+           s.sendSystemMessage(SC.MakeYellow(SC.Translate("command.setdata.betternotuse","{valuename}",SC.YELLOW_D+valuename+SC.YELLOW,"{command}",betterusethatcommand)));
+        }
+        s.sendSuccess(()-> SC.MakeGreen(SC.Translate("command.setdata","{valuename}",SC.GREEN_D+valuename+SC.GREEN,"{value}",SC.GREEN_D+value.toString()+SC.GREEN)),true);
         return 1;
     }
 }

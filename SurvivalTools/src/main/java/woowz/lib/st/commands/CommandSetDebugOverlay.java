@@ -35,7 +35,7 @@ public class CommandSetDebugOverlay {
         });
 
         s.sendSuccess(() -> {
-            return SC.Translate("command.debugoverlay","{debugoverlaytype}",id+": "+SC.TranslateString("debugoverlay.type."+id));
+            return SC.MakeGreen(SC.Translate("command.debugoverlay","{debugoverlaytype}",SC.GREEN_D+id+": "+SC.TranslateString("debugoverlay.type."+id)+SC.GREEN));
         },true);
         return 1;
     }

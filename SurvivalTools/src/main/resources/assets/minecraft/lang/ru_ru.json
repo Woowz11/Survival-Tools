@@ -1,4 +1,5 @@
 {
+	# Креатив категории
 	"itemGroup.buildingBlocks" : "Природные блоки",
 	"itemGroup.coloredBlocks"  : "Природные блоки +",
 	"itemGroup.natural"        : "Строительные блоки",
@@ -12,17 +13,25 @@
 	"itemGroup.op"             : "Отладка и генераторы",
 	"itemGroup.hotbar"         : "Сохранённые объекты",
 	
+	# Результаты комманд
 	"command.registerserver"         : "Сервер подготовлен для SurvivalTools! Проект [{project}]; Стройка [{build}];",
 	"command.debugoverlay"           : "Успешно установлен [{debugoverlaytype}] отладочный оверлей!",
-	"command.setdata.notfoundtarget" : "Не найдена цель! Скриптовая ошибка кода комманды! Сообщите разработчикам! {command}",
+	"command.setdata.notfoundtarget" : "Не найдена цель! Скриптовая ошибка кода комманды! Сообщите разработчикам! \\{command}",
+	"command.setdata.betternotuse"   : "Для изменения этой переменной [{valuename}], лучше использовать комманду \\{command}!",
 	"command.setdata"                : "Успешно установлена переменная [{valuename}] на [{value}] у выбранных целей!",
 	
+	# Отладочный оверлей
 	"debugoverlay.id" : "ID",
 	"debugoverlay.type.0" : "Главные переменные игрока",
 	"debugoverlay.type.1" : "Переменные игрока",
 	"debugoverlay.type.2" : "Глобальные переменные",
 	
+	# Переменные отладочного оверлея
 	"debugoverlay.height"    : "Рост игрока",
 	"debugoverlay.buildmode" : "Режим стройки",
-	"debugoverlay.project"   : "Проект"
+	"debugoverlay.project"   : "Проект",
+	
+	# Окно выбора языка
+	"lang.en" : "Английский §7(English)§r",
+	"lang.ru" : "Русский §7(Russian)§r"
 }

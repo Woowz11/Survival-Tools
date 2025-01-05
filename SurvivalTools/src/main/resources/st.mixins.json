@@ -15,6 +15,7 @@
   "client": [
     "MixinForgeGui",
     "MixinGui",
+    "MixinLanguageSelectScreen",
     "MixinLivingEntityRenderer",
     "MixinLogoRenderer",
     "MixinMinecraft",

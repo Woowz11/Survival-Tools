@@ -103,7 +103,7 @@ public class CommandRegisterServer {
         }
 
         s.sendSuccess(() -> {
-            return SC.Translate("command.registerserver","{project}",p.name(),"{build}",build+"");
+            return SC.MakeGreen(SC.Translate("command.registerserver","{project}",SC.GREEN_D+p.name()+SC.GREEN,"{build}",SC.GREEN_D+build+SC.GREEN));
         },true);
         return 1;
     }

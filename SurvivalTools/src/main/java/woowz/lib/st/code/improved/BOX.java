@@ -6,7 +6,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class BOX {
-    /* Объеденить коллайдеры */
+    /* Объединить коллайдеры */
     public static VoxelShape Join(VoxelShape a, VoxelShape b){
         return Shapes.join(a,b,BooleanOp.OR);
     }
