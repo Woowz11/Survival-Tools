@@ -2,7 +2,6 @@ package woowz.lib.st.player;
 
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import woowz.lib.st.enums.player.CameraPosition;
@@ -11,8 +10,6 @@ import woowz.lib.st.code.improved.ST;
 import woowz.lib.st.variables_and_sync.PermanentPlayerData;
 import woowz.lib.st.variables_and_sync.PlayerData;
 import woowz.lib.st.variables_and_sync.storage.PlayerDataStorage;
-
-import java.util.List;
 
 public class PlayerLife {
     private static Minecraft minecraft = Minecraft.getInstance();
@@ -46,7 +43,10 @@ public class PlayerLife {
 
     /* Вызывается каждый тик (на клиенте) */
     public static void LifeClient(Player player){
-        minecraft.options.setCameraType(PermanentPlayerData.clientinfo.Camera.equals(CameraPosition.FirstPerson)? CameraType.FIRST_PERSON :PermanentPlayerData.clientinfo.Camera.equals(CameraPosition.ThirdPersonFront)?CameraType.THIRD_PERSON_FRONT:CameraType.THIRD_PERSON_BACK);
+        minecraft.options.setCameraType(PermanentPlayerData.clientinfo.DEBUG_Camera.equals(CameraPosition.FirstPerson)? CameraType.FIRST_PERSON :PermanentPlayerData.clientinfo.DEBUG_Camera.equals(CameraPosition.ThirdPersonFront)?CameraType.THIRD_PERSON_FRONT:CameraType.THIRD_PERSON_BACK);
+        if(PlayerData.clientinfo.Pose==STPose.Crawl){
+            player.setPose(Pose.SWIMMING);
+        }
     }
 
     /* Скорость игрока */

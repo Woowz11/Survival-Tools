@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import woowz.lib.st.enums.player.CameraPosition;
 import woowz.lib.st.variables_and_sync.PermanentPlayerData;
 import woowz.lib.st.variables_and_sync.PlayerData;
+import woowz.lib.st.variables_and_sync.storage.PlayerDataStorage;
 
 @Mixin(PlayerRenderer.class)
 public class MixinPlayerRenderer extends LivingEntityRenderer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
@@ -43,7 +44,7 @@ public class MixinPlayerRenderer extends LivingEntityRenderer<AbstractClientPlay
         
         PlayerModel<AbstractClientPlayer> playermodel = (PlayerModel)PR.getModel();
         playermodel.setAllVisible(true);
-        if(player==Minecraft.getInstance().cameraEntity&&PermanentPlayerData.clientinfo.Camera==CameraPosition.FirstPerson){
+        if(player==Minecraft.getInstance().cameraEntity&&PermanentPlayerData.clientinfo.DEBUG_Camera ==CameraPosition.FirstPerson){
             playermodel.head.visible = false;
             playermodel.hat.visible  = false;
         }
@@ -74,7 +75,8 @@ public class MixinPlayerRenderer extends LivingEntityRenderer<AbstractClientPlay
     protected void setupRotations(AbstractClientPlayer p_117802_, PoseStack p_117803_, float p_117804_, float p_117805_, float p_117806_, CallbackInfo info) {
         info.cancel();
 
-        this.shadowRadius = PlayerData.clientinfo.Height.getValue()/2;
+        PlayerDataStorage pd_info = PlayerData.clientinfos.get(p_117802_.getDisplayName().getString());
+        this.shadowRadius = pd_info.Height.getValue()/2;
 
         float f = p_117802_.getSwimAmount(p_117806_);
         float f1 = p_117802_.getViewXRot(p_117806_);

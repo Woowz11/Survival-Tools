@@ -44,7 +44,6 @@ version:3700
 Клавиша [ key.screenshot ] : key.keyboard.f2
 Клавиша [ key.fullscreen ] : key.keyboard.f11
 Клавиша [ key.swapOffhand ] : key.keyboard.f
-Клавиша [ key.crawl ] : key.keyboard.c
 Клавиша [ key.hotbar.1 ] : key.keyboard.1
 Клавиша [ key.hotbar.2 ] : key.keyboard.2
 Клавиша [ key.hotbar.3 ] : key.keyboard.3
@@ -54,6 +53,7 @@ version:3700
 Клавиша [ key.hotbar.7 ] : key.keyboard.7
 Клавиша [ key.hotbar.8 ] : key.keyboard.8
 Клавиша [ key.hotbar.9 ] : key.keyboard.9
+Клавиша [ key.crawl ] : key.keyboard.c
 
 # Остальное #
 Поле зрения         : 0.0

@@ -31,7 +31,7 @@ public class CommandSetDebugOverlay {
         CommandSourceStack s = context.getSource();
 
         PermanentPlayerData.Run(s.getPlayer(),data->{
-            data.info.DebugOverlay.setValue(id);
+            data.info.DEBUG_DebugOverlay.setValue(id);
         });
 
         s.sendSuccess(() -> {

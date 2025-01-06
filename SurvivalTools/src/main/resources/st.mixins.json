@@ -9,6 +9,7 @@
     "MixinCreativeModeTabs",
     "MixinEntity",
     "MixinEntityType",
+    "MixinExplosion",
     "MixinFallingBlock",
     "MixinLivingEntity",
     "MixinPlayer"
@@ -20,6 +21,7 @@
     "MixinGameRenderer",
     "MixinGui",
     "MixinHumanoidModel",
+    "MixinIconSet",
     "MixinLanguageSelectScreen",
     "MixinLevelRenderer",
     "MixinLivingEntityRenderer",

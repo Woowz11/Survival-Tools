@@ -1,6 +1,5 @@
 package woowz.lib.st.mixin;
 
-import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
@@ -151,7 +150,7 @@ public abstract class MixinGui {
             this.debugOverlay.render(gui);
         }else{
             if (!this.minecraft.options.hideGui) {
-                int debugoverlayid = PermanentPlayerData.clientinfo.DebugOverlay.getValue();
+                int debugoverlayid = PermanentPlayerData.clientinfo.DEBUG_DebugOverlay.getValue();
                 if(debugoverlayid!=-1) {
                     this.renderTextureOverlay(gui,DEBUG_BACKGROUND,1);
                     DebugOverlay.render(gui,debugoverlayid,this.minecraft.player.isShiftKeyDown());

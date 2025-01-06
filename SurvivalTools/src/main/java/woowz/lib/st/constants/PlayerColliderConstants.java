@@ -13,7 +13,7 @@ public class PlayerColliderConstants {
     public static final float PLAYER_WIDTH_LAY = 0.8F;
     public static final float PLAYER_EYEHEIGHT = 1.75F;
     public static final float PLAYER_EYEHEIGHT_CRAWL = 1.4F;
-    public static final float PLAYER_EYEHEIGHT_LAY = 0.45F;
+    public static final float PLAYER_EYEHEIGHT_LAY = 0.4F;
 
     public static final EntityDimensions STANDING_DIMENSIONS = EntityDimensions.scalable(PLAYER_WIDTH, PLAYER_HEIGHT);
     public static final Map<Pose, EntityDimensions> POSES = new HashMap<Pose, EntityDimensions>(){{

@@ -1,10 +1,7 @@
 package woowz.lib.st.mixin;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.realmsclient.gui.screens.RealmsNotificationsScreen;
-import net.minecraft.SharedConstants;
 import net.minecraft.Util;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
@@ -14,13 +11,10 @@ import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.multiplayer.SafetyScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.renderer.PanoramaRenderer;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.ForgeHooksClient;
 import net.minecraftforge.client.gui.ModListScreen;
-import net.minecraftforge.client.gui.TitleScreenModUpdateIndicator;
 import net.minecraftforge.internal.BrandingControl;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -61,25 +55,33 @@ public class MixinTitleScreen extends Screen {
         int k = 1;
         int l = this.height / 4 + 48;
         Button modButton = null;
-        this.createNormalMenuOptions(l, 24);
-        modButton = (Button)this.addRenderableWidget(Button.builder(Component.translatable("fml.menu.mods"), (p_280830_) -> {
-            this.minecraft.setScreen(new ModListScreen(this));
-        }).pos(this.width / 2 - 100, l + 48).size(98, 20).build());
 
-        SpriteIconButton spriteiconbutton = (SpriteIconButton)this.addRenderableWidget(CommonButtons.language(20, (p_280838_) -> {
+        this.addRenderableWidget(Button.builder(Component.translatable("menu.singleplayer"), (p_280833_) -> {
+            this.minecraft.setScreen(new SelectWorldScreen(this));
+        }).bounds(this.width / 2 - 100, l, 200, 20).tooltip(Tooltip.create(SC.Translate("st.warning.main"))).build());
+
+        this.addRenderableWidget(Button.builder(Component.translatable("menu.multiplayer"), (p_210872_) -> {
+            this.minecraft.setScreen(new JoinMultiplayerScreen(this));
+        }).bounds(this.width / 2 - 100, l + 24, 200, 20).tooltip(Tooltip.create(SC.Translate("st.warning.main"))).build());
+
+        /*modButton = (Button)this.addRenderableWidget(Button.builder(Component.translatable("fml.menu.mods"), (p_280830_) -> {
+            this.minecraft.setScreen(new ModListScreen(this));
+        }).pos(this.width / 2 - 100, l + 48).size(98, 20).build());*/
+
+        /*SpriteIconButton spriteiconbutton = (SpriteIconButton)this.addRenderableWidget(CommonButtons.language(20, (p_280838_) -> {
             this.minecraft.setScreen(new LanguageSelectScreen(this, this.minecraft.options, this.minecraft.getLanguageManager()));
         }, true));
-        spriteiconbutton.setPosition(this.width / 2 - 124, l + 72 + 12);
+        spriteiconbutton.setPosition(this.width / 2 - 124, l + 72 + 12);*/
         this.addRenderableWidget(Button.builder(Component.translatable("menu.options"), (p_280831_) -> {
             this.minecraft.setScreen(new OptionsScreen(this, this.minecraft.options));
-        }).bounds(this.width / 2 - 100, l + 72 + 12, 98, 20).build());
+        }).bounds(this.width / 2 - 100, l + 72 + 12, 98, 20).tooltip(Tooltip.create(SC.Translate("st.warning.main"))).build());
         this.addRenderableWidget(Button.builder(Component.translatable("menu.quit"), (p_280835_) -> {
             this.minecraft.stop();
         }).bounds(this.width / 2 + 2, l + 72 + 12, 98, 20).build());
-        SpriteIconButton spriteiconbutton1 = (SpriteIconButton)this.addRenderableWidget(CommonButtons.accessibility(20, (p_280834_) -> {
+        /*SpriteIconButton spriteiconbutton1 = (SpriteIconButton)this.addRenderableWidget(CommonButtons.accessibility(20, (p_280834_) -> {
             this.minecraft.setScreen(new AccessibilityOptionsScreen(this, this.minecraft.options));
         }, true));
-        spriteiconbutton1.setPosition(this.width / 2 + 104, l + 72 + 12);
+        spriteiconbutton1.setPosition(this.width / 2 + 104, l + 72 + 12);*/
         this.addRenderableWidget(new PlainTextButton(j, this.height - 10, i, 10, COPYRIGHT_TEXT, (p_280834_) -> {
             this.minecraft.setScreen(new CreditsAndAttributionScreen(this));
         }, this.font));
@@ -88,19 +90,6 @@ public class MixinTitleScreen extends Screen {
             this.warningLabel = new TitleScreen.WarningLabel(this.font, MultiLineLabel.create(this.font, Component.translatable("title.32bit.deprecation"), 350, 2), this.width / 2, l - 24);
         }*/
 
-    }
-
-    private void createNormalMenuOptions(int p_96764_, int p_96765_) {
-        this.addRenderableWidget(Button.builder(Component.translatable("menu.singleplayer"), (p_280833_) -> {
-            this.minecraft.setScreen(new SelectWorldScreen(this));
-        }).bounds(this.width / 2 - 100, p_96764_, 200, 20).build());
-        Component component = this.getMultiplayerDisabledReason();
-        boolean flag = component == null;
-        Tooltip tooltip = component != null ? Tooltip.create(component) : null;
-        ((Button)this.addRenderableWidget(Button.builder(Component.translatable("menu.multiplayer"), (p_210872_) -> {
-            Screen screen = this.minecraft.options.skipMultiplayerWarning ? new JoinMultiplayerScreen(this) : new SafetyScreen(this);
-            this.minecraft.setScreen((Screen)screen);
-        }).bounds(this.width / 2 - 100, p_96764_ + p_96765_ * 1, 200, 20).tooltip(tooltip).build())).active = flag;
     }
 
     @Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/client/gui/screens/TitleScreen;render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V")

@@ -22,6 +22,6 @@ public class MixinLogoRenderer {
         info.cancel();
         p_281856_.setColor(1.0F, 1.0F, 1.0F, this.keepLogoThroughFade ? 1.0F : p_281290_);
         int $$4 = p_281512_ / 2 - 128;
-        p_281856_.blit(MINECRAFT_LOGO, $$4, p_282296_, 0.0F, 0.0F, 256, 44, 256, 64);
+        p_281856_.blit(MINECRAFT_LOGO, $$4, p_282296_, 0.0F, 0.0F, 256, 64, 256, 64);
     }
 }

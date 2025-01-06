@@ -1,7 +1,7 @@
 package woowz.lib.st.code.events;
 
-import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.event.TickEvent;
@@ -22,6 +22,11 @@ public class ModEventsClient {
     /* Вызывается каждый кадр и при нажатии клавиши */
     @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event){
+        Minecraft minecraft = Minecraft.getInstance();
+        if(minecraft.screen instanceof ChatScreen){
+            return;
+        }
+
         int key = event.getKey();
         int action = event.getAction();
         switch (action){

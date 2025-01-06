@@ -103,7 +103,7 @@ public class DebugOverlay {
                 DT(Dir.Left,"buildmode",GDS.BuildMode);
                 break;
             case 3:
-                DT(Dir.Left,"camera",PPDS.Camera.name());
+                DT(Dir.Left,"camera",PPDS.DEBUG_Camera.name());
                 break;
             default:
                 break;

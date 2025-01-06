@@ -9,12 +9,10 @@ import com.mojang.blaze3d.vertex.SheetedDecalTextureGenerator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexMultiConsumer;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
-import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectIterator;
 import it.unimi.dsi.fastutil.objects.ObjectListIterator;
 import net.minecraft.client.Camera;
-import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -27,13 +25,11 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.BlockDestructionProgress;
-import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.TickRateManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -460,15 +456,10 @@ public class MixinLevelRenderer {
     }
 
     private void renderFirstPerson(Camera cam, float dt, PoseStack ps, MultiBufferSource.BufferSource bf){
-        if(PermanentPlayerData.clientinfo.Camera==CameraPosition.FirstPerson) {
+        if(PermanentPlayerData.clientinfo.DEBUG_Camera==CameraPosition.FirstPerson) {
             Entity ent = cam.getEntity();
             if (ent != null) {
                 Vec3 pos = cam.getPosition();
-                //Vec3 offset = new Vec3(0,0,0.25f);
-                //offset = offset.yRot(-ent.getYRot()*((float)Math.PI/180f));
-                //pos = pos.add(offset);
-                //pos = pos.xRot((float)Math.PI);
-                //pos = pos.add(1, 0, 0);
                 this.renderEntity(ent, pos.x, pos.y, pos.z, dt, ps, bf);
             }
         }

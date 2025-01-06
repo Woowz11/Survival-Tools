@@ -1,7 +1,12 @@
 package woowz.lib.st.mixin;
 
+import com.mojang.blaze3d.platform.IconSet;
 import com.mojang.blaze3d.platform.Window;
+import com.mojang.logging.LogUtils;
+import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
+import net.minecraft.server.packs.VanillaPackResources;
+import net.minecraft.server.packs.repository.Pack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -12,10 +17,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import woowz.lib.st.code.improved.ST;
 import woowz.lib.st.variables_and_sync.GlobalData;
 
+import java.io.IOException;
+
 @Mixin(Minecraft.class)
 public class MixinMinecraft {
     @Shadow @Final
     private Window window;
+    @Shadow @Final
+    private VanillaPackResources vanillaPackResources;
 
     @Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/client/Minecraft;renderNames()Z")
     private static void renderNames(CallbackInfoReturnable<Boolean> info) {
@@ -52,5 +61,11 @@ public class MixinMinecraft {
         }
 
         this.window.setTitle(result);
+
+        try {
+            this.window.setIcon(minecraft.getVanillaPackResources(), IconSet.RELEASE);
+        } catch (IOException e) {
+            LogUtils.getLogger().error("Couldn't set icon", e);
+        }
     }
 }

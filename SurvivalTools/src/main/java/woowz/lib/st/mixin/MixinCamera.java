@@ -1,6 +1,7 @@
 package woowz.lib.st.mixin;
 
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -14,7 +15,11 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import woowz.lib.st.variables_and_sync.PlayerData;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import woowz.lib.st.mixinhelper.EntityCameraOffset;
+
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 
 @Mixin(Camera.class)
 public class MixinCamera {
@@ -36,10 +41,12 @@ public class MixinCamera {
     private float xRot;
     @Shadow
     private float yRot;
-
-    private final float cameraoffset_default = 0.25f;
-    private final float cameraoffset_swimming = 0.5f;
-    private float cameraoffset = cameraoffset_default;
+    @Shadow @Final
+    private Vector3f forwards;
+    @Shadow @Final
+    private Vector3f up;
+    @Shadow @Final
+    private Vector3f left;
 
     @Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/client/Camera;setup(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/world/entity/Entity;ZZF)V")
     private void setup(BlockGetter bg, Entity ent, boolean detached_, boolean mirrored, float ptt, CallbackInfo info) {
@@ -54,15 +61,9 @@ public class MixinCamera {
         double x = Mth.lerp((double)ptt, ent.xo, ent.getX());
         double y = Mth.lerp((double)ptt, ent.yo, ent.getY()) + (double)Mth.lerp(ptt, this.eyeHeightOld, this.eyeHeight);
         double z = Mth.lerp((double)ptt, ent.zo, ent.getZ());
-        float newcameraoffset = cameraoffset_default;
-        if(ent.isVisuallySwimming()){
-            newcameraoffset = cameraoffset_swimming;
-        }
-        cameraoffset = Mth.lerp(ptt,cameraoffset, newcameraoffset);
-        Vec3 offset = new Vec3(0,0,(double)cameraoffset*(double)PlayerData.clientinfo.Height.getValue());
-        offset = offset.yRot(-ent.getYRot()*((float)Math.PI/180));
+
         Vec3 result = new Vec3(x,y,z);
-        result = result.add(offset);
+        result = result.add(EntityCameraOffset.go(ent));
         this.setPosition(result.x,result.y,result.z);
         if (detached_) {
             if (mirrored) {
@@ -76,7 +77,7 @@ public class MixinCamera {
             this.move(0.0, 0.3, 0.0);
         }
     }
-    
+
     @Shadow
     protected void setRotation(float p_90573_, float p_90574_) {}
     @Shadow
