@@ -2,7 +2,6 @@ package woowz.lib.st.mixin;
 
 import com.google.common.base.Charsets;
 import com.google.common.base.MoreObjects;
-import com.google.common.base.Splitter;
 import com.google.common.io.Files;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -29,11 +28,10 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import woowz.lib.st.register.MODKEYS;
+import woowz.lib.st.resources.KeyMappingResources;
 
 import javax.annotation.Nullable;
 import java.io.*;
-import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.function.Consumer;
@@ -189,7 +187,7 @@ public abstract class MixinOptions {
         this.keyHotbarSlots = new KeyMapping[]{new KeyMapping("key.hotbar.1", 49, "key.categories.inventory"), new KeyMapping("key.hotbar.2", 50, "key.categories.inventory"), new KeyMapping("key.hotbar.3", 51, "key.categories.inventory"), new KeyMapping("key.hotbar.4", 52, "key.categories.inventory"), new KeyMapping("key.hotbar.5", 53, "key.categories.inventory"), new KeyMapping("key.hotbar.6", 54, "key.categories.inventory"), new KeyMapping("key.hotbar.7", 55, "key.categories.inventory"), new KeyMapping("key.hotbar.8", 56, "key.categories.inventory"), new KeyMapping("key.hotbar.9", 57, "key.categories.inventory")};
         this.keySaveHotbarActivator = new KeyMapping("key.saveToolbarActivator", InputConstants.UNKNOWN.getValue(), "key.categories.creative");
         this.keyLoadHotbarActivator = new KeyMapping("key.loadToolbarActivator", InputConstants.UNKNOWN.getValue(), "key.categories.creative");
-        this.keyMappings = (KeyMapping[]) ArrayUtils.addAll(new KeyMapping[]{
+        this.keyMappings = (KeyMapping[])ArrayUtils.addAll(new KeyMapping[]{
                 this.keyAttack,
                 this.keyUse,
                 this.keyUp,
@@ -214,9 +212,8 @@ public abstract class MixinOptions {
                 this.keySwapOffhand,
                 //this.keySaveHotbarActivator,
                 //this.keyLoadHotbarActivator,
-                //this.keyAdvancements,
-                MODKEYS.KEY_CRAWL
-        }, this.keyHotbarSlots);
+                //this.keyAdvancements
+        }, (KeyMapping[])ArrayUtils.addAll(this.keyHotbarSlots, KeyMappingResources.ALL_KEYS));
 
         ((Options)(Object)this).load(false);
     }

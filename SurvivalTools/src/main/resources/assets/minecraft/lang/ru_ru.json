@@ -24,14 +24,17 @@
 	"command.setdata"                : "Успешно установлена переменная [{valuename}] на [{value}] у выбранных целей!",
 	
 	# Отладочный оверлей
-	"debugoverlay.id" : "ID",
+	"debugoverlay.id"     : "ID",
 	"debugoverlay.type.0" : "Главные переменные игрока",
 	"debugoverlay.type.1" : "Переменные игрока",
 	"debugoverlay.type.2" : "Глобальные переменные",
+	"debugoverlay.type.3" : "Рендер",
 	
 	# Переменные отладочного оверлея
 	"debugoverlay.height"    : "Рост игрока",
 	"debugoverlay.buildmode" : "Режим стройки",
 	"debugoverlay.project"   : "Проект",
-	"debugoverlay.pose"      : "Поза"
+	"debugoverlay.pose"      : "Поза",
+	"debugoverlay.docrawl"   : "Игрок должен ползать",
+	"debugoverlay.camera"    : "Позиция камеры"
 }

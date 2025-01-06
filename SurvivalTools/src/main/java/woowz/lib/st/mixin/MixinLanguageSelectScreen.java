@@ -10,7 +10,10 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.LanguageManager;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -19,9 +22,9 @@ import woowz.lib.st.mixinhelper.ModedLanguageSelectionList;
 
 @Mixin(LanguageSelectScreen.class)
 public class MixinLanguageSelectScreen extends OptionsSubScreen {
-    //private static final Component WARNING_LABEL;
     private ModedLanguageSelectionList packSelectionList;
-    final LanguageManager languageManager;
+    @Mutable @Shadow @Final
+    LanguageManager languageManager;
 
     public MixinLanguageSelectScreen(Screen s, Options o, LanguageManager p_96087_) {
         super(s, o, Component.translatable("options.language.title"));

@@ -76,7 +76,7 @@ public class DebugOverlay {
         AddToDT(dir, Translate(message));
     }
 
-    public static final int MaxDebugOverlayID = 2;
+    public static final int MaxDebugOverlayID = 3;
     public static void render(GuiGraphics gg, int id, boolean extramode){
         Left = new ArrayList<>();
         Middle = new ArrayList<>();
@@ -95,11 +95,15 @@ public class DebugOverlay {
                 break;
             case 1:
                 DT(Dir.Left,"height",extramode?PDS.Height.getValue()+" ("+(PDS.Height.getValue()*2)+"m)":(PDS.Height.getValue()*200)+"cm");
+                DT(Dir.Left,"docrawl",PDS.DoCrawl);
                 DT(Dir.Left,"pose",PDS.Pose.name());
                 break;
             case 2:
                 DT(Dir.Left,"project",GDS.ProjectType);
                 DT(Dir.Left,"buildmode",GDS.BuildMode);
+                break;
+            case 3:
+                DT(Dir.Left,"camera",PPDS.Camera.name());
                 break;
             default:
                 break;

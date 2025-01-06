@@ -5,6 +5,7 @@
   "refmap": "st.refmap.json",
   "mixins": [
     "MixinBlock",
+    "MixinCreativeModeTabBuilder",
     "MixinCreativeModeTabs",
     "MixinEntity",
     "MixinEntityType",
@@ -13,9 +14,14 @@
     "MixinPlayer"
   ],
   "client": [
+    "MixinCamera",
+    "MixinClientLevel",
     "MixinForgeGui",
+    "MixinGameRenderer",
     "MixinGui",
+    "MixinHumanoidModel",
     "MixinLanguageSelectScreen",
+    "MixinLevelRenderer",
     "MixinLivingEntityRenderer",
     "MixinLoadingDotsText",
     "MixinLocalPlayer",

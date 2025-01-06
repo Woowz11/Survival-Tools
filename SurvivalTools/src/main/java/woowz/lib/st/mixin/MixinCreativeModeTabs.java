@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import woowz.lib.st.enums.gui.Category;
-import woowz.lib.st.code.improved.Private;
 import woowz.lib.st.resources.CreativeTabsResources;
+import woowz.lib.st.resources.ItemResources;
 import woowz.lib.st.resources.RegisteredResources;
 
 import java.util.ArrayList;
@@ -94,7 +94,6 @@ public class MixinCreativeModeTabs {
         CreativeModeTab.Builder HOTBAR_CMT = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 5).title(Component.translatable("itemGroup.hotbar")).icon(() -> {
             return new ItemStack(Items.AIR);
         }).alignedRight();
-        HOTBAR_CMT = SETTYPE(HOTBAR_CMT,CreativeModeTab.Type.HOTBAR);
 
         Registry.register(p_283144_, HOTBAR, HOTBAR_CMT.build());
 
@@ -112,8 +111,7 @@ public class MixinCreativeModeTabs {
             }
 
             p_281114_.acceptAll(set);
-        }).backgroundSuffix("item_search.png").alignedRight();
-        SEARCH_CMT = SETTYPE(SEARCH_CMT,CreativeModeTab.Type.SEARCH);
+        }).backgroundSuffix("item_search.png").alignedRight().withSearchBar();
 
         Registry.register(p_283144_, SEARCH, SEARCH_CMT.build());
         Registry.register(p_283144_, TOOLS_AND_UTILITIES, CreativeModeTab.builder(CreativeModeTab.Row.BOTTOM, 0).title(Component.translatable("itemGroup.tools")).icon(() -> {
@@ -148,7 +146,7 @@ public class MixinCreativeModeTabs {
             return new ItemStack(Items.BARRIER);
         }).displayItems((p_309233_, o) -> {
 
-            o.accept(Items.DIAMOND);
+            o.accept(RegisteredResources.GetItem(ItemResources.ITEM_NOTFOUND));
 
         }).build());
         Registry.register(p_283144_, OP_BLOCKS, CreativeModeTab.builder(CreativeModeTab.Row.BOTTOM, 5).title(Component.translatable("itemGroup.op")).icon(() -> {
@@ -162,14 +160,8 @@ public class MixinCreativeModeTabs {
         CreativeModeTab.Builder INVENTORY_CMT = CreativeModeTab.builder(CreativeModeTab.Row.BOTTOM, 6).title(Component.translatable("itemGroup.inventory")).icon(() -> {
             return new ItemStack(Items.AIR);
         }).backgroundSuffix("inventory.png").hideTitle().alignedRight();
-        INVENTORY_CMT = SETTYPE(INVENTORY_CMT,CreativeModeTab.Type.INVENTORY);
 
         info.setReturnValue((CreativeModeTab)Registry.register(p_283144_, INVENTORY, INVENTORY_CMT.noScrollBar().build()));
-    }
-
-    private static CreativeModeTab.Builder SETTYPE(CreativeModeTab.Builder builder, CreativeModeTab.Type pType){
-        Private.Set(builder,"type",pType);
-        return pType == CreativeModeTab.Type.SEARCH ? builder.withSearchBar() : builder;
     }
 
     private static void ADDCATEGORY(CreativeModeTab. Output output, Category c){
@@ -210,7 +202,7 @@ public class MixinCreativeModeTabs {
         }
 
         if(list.isEmpty()){
-            output.accept(Items.DIAMOND);
+            output.accept(RegisteredResources.GetItem(ItemResources.ITEM_NOTFOUND));
         }else{
             list.forEach(id -> {
                 output.accept(RegisteredResources.GetItem(id));

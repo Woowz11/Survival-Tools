@@ -17,7 +17,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.common.MinecraftForge;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,11 +24,9 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import woowz.lib.st.variables_and_sync.PlayerData;
 
 import java.util.Iterator;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicReference;
 
 @Mixin(LivingEntityRenderer.class)
 public class MixinLivingEntityRenderer<T extends LivingEntity, M extends EntityModel<T>> extends EntityRenderer<T> {
@@ -94,9 +91,6 @@ public class MixinLivingEntityRenderer<T extends LivingEntity, M extends EntityM
             float f7 = this.getBob(entity, p_115310_);
             this.setupRotations(entity, p_115311_, f7, f, p_115310_);
             float EntityScale = entity.getScale();
-            if(entity instanceof Player){
-                EntityScale*=(2/1.875f);
-            }
             p_115311_.scale(-EntityScale, -EntityScale, EntityScale);
             this.scale(entity, p_115311_, p_115310_);
             p_115311_.translate(0.0F, -1.501F, 0.0F);
@@ -105,10 +99,6 @@ public class MixinLivingEntityRenderer<T extends LivingEntity, M extends EntityM
             if (!shouldSit && entity.isAlive()) {
                 f8 = entity.walkAnimation.speed(p_115310_);
                 f4 = entity.walkAnimation.position(p_115310_);
-                if (entity.isBaby()) {
-                    f4 *= 3.0F;
-                }
-
                 if (f8 > 1.0F) {
                     f8 = 1.0F;
                 }

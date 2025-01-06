@@ -2,12 +2,13 @@ package woowz.lib.st.code.events;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import woowz.lib.st.constants.BaseConstants;
+import woowz.lib.st.player.KeyPressActions;
 import woowz.lib.st.player.PlayerLife;
 
 @Mod.EventBusSubscriber(modid = BaseConstants.ModID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
@@ -15,11 +16,27 @@ public class ModEventsClient {
     /* Вызывается каждый кадр на клиенте */
     @SubscribeEvent
     public static void clientTick(TickEvent.ClientTickEvent event) {
-        /*LogUtils.getLogger().info("TICK");
-        Player player = Minecraft.getInstance().player;
-        if (player != null) {
-            LogUtils.getLogger().info("TICK PLAYER + SPEED "+PlayerLife.SpeedMultiply(player));
-            player.setSpeed(PlayerLife.SpeedMultiply(player));
-        }*/
+        PlayerLife.LifeClient(Minecraft.getInstance().player);
+    }
+
+    /* Вызывается каждый кадр и при нажатии клавиши */
+    @SubscribeEvent
+    public static void onKeyInput(InputEvent.Key event){
+        int key = event.getKey();
+        int action = event.getAction();
+        switch (action){
+            case 0:
+                KeyPressActions.KeyUp(event,key);
+                KeyPressActions.KeyPress(event,key);
+                break;
+            case 1:
+                KeyPressActions.KeyDown(event,key);
+                break;
+            case 2:
+                KeyPressActions.KeyPress(event,key);
+                break;
+            default:
+                break;
+        }
     }
 }
