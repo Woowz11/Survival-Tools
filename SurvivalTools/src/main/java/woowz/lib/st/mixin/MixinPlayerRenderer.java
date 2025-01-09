@@ -75,8 +75,7 @@ public class MixinPlayerRenderer extends LivingEntityRenderer<AbstractClientPlay
     protected void setupRotations(AbstractClientPlayer p_117802_, PoseStack p_117803_, float p_117804_, float p_117805_, float p_117806_, CallbackInfo info) {
         info.cancel();
 
-        PlayerDataStorage pd_info = PlayerData.clientinfos.get(p_117802_.getDisplayName().getString());
-        this.shadowRadius = pd_info.Height.getValue()/2;
+        this.shadowRadius = p_117802_.getScale() / 2;
 
         float f = p_117802_.getSwimAmount(p_117806_);
         float f1 = p_117802_.getViewXRot(p_117806_);

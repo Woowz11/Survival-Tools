@@ -9,6 +9,7 @@ import com.google.gson.JsonParser;
 import com.google.gson.stream.JsonReader;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.VideoMode;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.SharedConstants;
@@ -156,6 +157,16 @@ public abstract class MixinOptions {
         this.joinedFirstServer = false;
         this.hideBundleTutorial = true;
         this.onboardAccessibility = false;
+
+        this.framerateLimit = new OptionInstance("options.framerateLimit", OptionInstance.noTooltip(), (p_232048_, p_232049_) -> {
+            return (int)p_232049_ == 260 ? genericValueLabel(p_232048_, Component.translatable("options.framerateLimit.max")) : genericValueLabel(p_232048_, Component.translatable("options.framerate", new Object[]{p_232049_}));
+        }, (new OptionInstance.IntRange(1, 26)).xmap((p_232003_) -> {
+            return p_232003_ * 10;
+        }, (p_232094_) -> {
+            return p_232094_ / 10;
+        }), Codec.intRange(10, 260), 260, (p_232086_) -> {
+            Minecraft.getInstance().getWindow().setFramerateLimit((int)p_232086_);
+        });
 
         this.keyUp = new KeyMapping("key.forward", 87, "key.categories.movement");
         this.keyLeft = new KeyMapping("key.left", 65, "key.categories.movement");

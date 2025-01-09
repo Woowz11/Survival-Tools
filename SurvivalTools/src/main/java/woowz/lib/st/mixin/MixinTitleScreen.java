@@ -8,13 +8,11 @@ import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
-import net.minecraft.client.gui.screens.multiplayer.SafetyScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.renderer.PanoramaRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraftforge.client.gui.ModListScreen;
 import net.minecraftforge.internal.BrandingControl;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -54,7 +52,7 @@ public class MixinTitleScreen extends Screen {
         int j = this.width - i - 2;
         int k = 1;
         int l = this.height / 4 + 48;
-        Button modButton = null;
+        //Button modButton = null;
 
         this.addRenderableWidget(Button.builder(Component.translatable("menu.singleplayer"), (p_280833_) -> {
             this.minecraft.setScreen(new SelectWorldScreen(this));
@@ -72,12 +70,14 @@ public class MixinTitleScreen extends Screen {
             this.minecraft.setScreen(new LanguageSelectScreen(this, this.minecraft.options, this.minecraft.getLanguageManager()));
         }, true));
         spriteiconbutton.setPosition(this.width / 2 - 124, l + 72 + 12);*/
+
         this.addRenderableWidget(Button.builder(Component.translatable("menu.options"), (p_280831_) -> {
             this.minecraft.setScreen(new OptionsScreen(this, this.minecraft.options));
-        }).bounds(this.width / 2 - 100, l + 72 + 12, 98, 20).tooltip(Tooltip.create(SC.Translate("st.warning.main"))).build());
+        }).bounds(this.width / 2 - 100, l + 48, 200, 20).tooltip(Tooltip.create(SC.Translate("st.warning.main"))).build());
+
         this.addRenderableWidget(Button.builder(Component.translatable("menu.quit"), (p_280835_) -> {
             this.minecraft.stop();
-        }).bounds(this.width / 2 + 2, l + 72 + 12, 98, 20).build());
+        }).bounds(this.width / 2 - 100, l + 72, 200, 20).build());
         /*SpriteIconButton spriteiconbutton1 = (SpriteIconButton)this.addRenderableWidget(CommonButtons.accessibility(20, (p_280834_) -> {
             this.minecraft.setScreen(new AccessibilityOptionsScreen(this, this.minecraft.options));
         }, true));
@@ -109,7 +109,7 @@ public class MixinTitleScreen extends Screen {
         this.logoRenderer.renderLogo(p_282860_, this.width, f1);
         int i = Mth.ceil(f1 * 255.0F) << 24;
         if ((i & -67108864) != 0) {
-            BrandingControl.forEachLine(true, true, (brdline, brd) -> {
+            /*BrandingControl.forEachLine(true, true, (brdline, brd) -> {
                 Font var10001 = this.font;
                 int var10004 = this.height;
                 int var10006 = brdline;
@@ -123,7 +123,7 @@ public class MixinTitleScreen extends Screen {
                 int var10006 = brdline + 1;
                 Objects.requireNonNull(this.font);
                 p_282860_.drawString(var10001, brd, var10003, var10004 - (10 + var10006 * (9 + 1)), 16777215 | i);
-            });
+            });*/
             Iterator var9 = this.children().iterator();
 
             while(var9.hasNext()) {

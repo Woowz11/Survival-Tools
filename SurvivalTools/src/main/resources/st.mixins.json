@@ -5,6 +5,7 @@
   "refmap": "st.refmap.json",
   "mixins": [
     "MixinBlock",
+    "MixinCrashReport",
     "MixinCreativeModeTabBuilder",
     "MixinCreativeModeTabs",
     "MixinEntity",
@@ -30,6 +31,7 @@
     "MixinLogoRenderer",
     "MixinMinecraft",
     "MixinOptions",
+    "MixinOptionsScreen",
     "MixinPlayerModel",
     "MixinPlayerRenderer",
     "MixinTitleScreen"

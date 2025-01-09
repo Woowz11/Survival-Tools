@@ -1,0 +1,114 @@
+[
+    {
+        "section": "SurvivalTools",
+        "disciplines": [
+            {
+                "discipline": "Разработчики SurvivalTools",
+                "titles": [
+                    {
+                        "title": "Главный разработчик",
+                        "names": [
+                            "Woowz11"
+                        ]
+                    },
+					{
+                        "title": "Программист",
+                        "names": [
+                            "Woowz11"
+                        ]
+                    },
+                    {
+                        "title": "Второстепенные разработчики",
+                        "names": [
+                            "Brigadir",
+							"Wldoui"
+                        ]
+                    },
+                    {
+                        "title": "Лидер команды",
+                        "names": [
+                            "Brigadir"
+                        ]
+                    }
+                ]
+            },
+			{
+                "discipline": "Хостинг",
+                "titles": [
+                    {
+                        "title": "Главный по хостингу",
+                        "names": [
+                            "Brigadir"
+                        ]
+                    }
+                ]
+            },
+			{
+                "discipline": "Сайт",
+                "titles": [
+                    {
+                        "title": "Разработчики сайта",
+                        "names": [
+                            "Wldoui",
+							"Brigadir"
+                        ]
+                    }
+                ]
+            },
+			{
+                "discipline": "Тестеры",
+                "titles": [
+                    {
+                        "title": "Главные тестеры",
+                        "names": [
+                            "Wldoui"
+                        ]
+                    },
+                    {
+                        "title": "Когда-то помогали с тестом",
+                        "names": [
+                            "Wldoui",
+							"Cyberpaul_red.",
+							"PavkaLakar",
+							"Troll_bebra"
+                        ]
+                    }
+                ]
+            }
+		]
+	},
+	{
+        "section": "?",
+        "disciplines": [
+            {
+                "discipline": "Авторские права",
+                "titles": [
+                    {
+                        "title": "На музыку",
+						"names": [
+                            "Пока-что отсутсвует"
+                        ]
+                    }
+                ]
+            }
+		]
+	},
+	{
+        "section": "Игра",
+        "disciplines": [
+            {
+                "discipline": "SurvivalTools основан на игре Minecraft и Forge",
+                "titles": [
+                    {
+                        "title": "Разработчики Mojang (Minecraft)",
+						"names": []
+                    },
+					{
+                        "title": "Разработчики Forge",
+						"names": []
+                    }
+                ]
+            }
+		]
+	}
+]

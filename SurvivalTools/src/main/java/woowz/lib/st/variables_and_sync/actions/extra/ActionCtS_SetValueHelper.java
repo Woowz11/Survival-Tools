@@ -38,10 +38,6 @@ public class ActionCtS_SetValueHelper {
             } catch (RuntimeException | IllegalAccessException e) {
                 LogUtils.getLogger().error(e.getLocalizedMessage());
             }
-
-            if(f.getName().equals("Height")){
-                player.setPose(Pose.CROUCHING);
-            }
         }
     }
 }

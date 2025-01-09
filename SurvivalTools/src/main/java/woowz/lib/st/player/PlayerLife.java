@@ -1,15 +1,25 @@
 package woowz.lib.st.player;
 
+import com.mojang.logging.LogUtils;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.players.PlayerList;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import woowz.lib.st.enums.player.CameraPosition;
 import woowz.lib.st.enums.player.STPose;
 import woowz.lib.st.code.improved.ST;
 import woowz.lib.st.variables_and_sync.PermanentPlayerData;
 import woowz.lib.st.variables_and_sync.PlayerData;
 import woowz.lib.st.variables_and_sync.storage.PlayerDataStorage;
+
+import java.util.List;
 
 public class PlayerLife {
     private static Minecraft minecraft = Minecraft.getInstance();
@@ -18,15 +28,7 @@ public class PlayerLife {
     public static void RespawnPlayer(Player player, boolean BuildMode){
         PlayerData.Run(player,data->{
             data.info.Height.setValue(1-(float)Math.random()/6);
-            player.setPose(Pose.CROUCHING);
         });
-
-        /*if(ST.IsClient(player)){
-            List<AbstractClientPlayer> players = Minecraft.getInstance().level.players();
-            for(Player plr : players){
-                plr.setPose(Pose.CROUCHING);
-            }
-        }*/
     }
 
     /* Вызывается каждый тик если игрок в выживании */
@@ -46,6 +48,17 @@ public class PlayerLife {
         minecraft.options.setCameraType(PermanentPlayerData.clientinfo.DEBUG_Camera.equals(CameraPosition.FirstPerson)? CameraType.FIRST_PERSON :PermanentPlayerData.clientinfo.DEBUG_Camera.equals(CameraPosition.ThirdPersonFront)?CameraType.THIRD_PERSON_FRONT:CameraType.THIRD_PERSON_BACK);
         if(PlayerData.clientinfo.Pose==STPose.Crawl){
             player.setPose(Pose.SWIMMING);
+        }
+        if(minecraft.getSingleplayerServer()!=null) {
+            List<ServerPlayer> players = minecraft.getSingleplayerServer().getPlayerList().getPlayers();
+            for (Player player_ : players) {
+                /* Обновление коллайдеров у других игроков */
+                if (!player_.getUUID().equals(minecraft.player.getUUID())) {
+                    LogUtils.getLogger().info("COLLIDER HUYNIA FROM PLAYER "+player_.getDisplayName().getString());
+
+                    //player_.setPose(player_.getPose());
+                }
+            }
         }
     }
 
